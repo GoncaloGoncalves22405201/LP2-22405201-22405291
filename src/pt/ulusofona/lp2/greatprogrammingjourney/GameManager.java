@@ -59,7 +59,27 @@ public class GameManager {
             }
         }
 
+        for (String[] jogador : playerInfo) {
+            String linguagens = jogador[2].trim();
+            if (linguagens.isEmpty()) {
+                return false;
+            }
+        }
+
+        Set<String> coresValidas = Set.of("BLUE", "GREEN", "PURPLE", "BROWN");
+        Set<String> coresUsadas = new HashSet<>();
+        for (String[] jogador : playerInfo) {
+            String cor = jogador[3].trim();
+            if (cor.isEmpty() || !coresValidas.contains(cor) || !coresUsadas.add(cor)) {
+                return false;
+            }
+        }
+
         if (worldSize <= 0) {
+            return false;
+        }
+
+        if (worldSize < 2 * playerInfo.length) {
             return false;
         }
 
@@ -77,6 +97,8 @@ public class GameManager {
             Programmer p = new Programmer(id, nome, linguagens, cor);
             jogadores.add(p);
         }
+
+        jogadores.sort((p1, p2) -> Integer.compare(p1.getId(), p2.getId()));
 
         return true;
     }

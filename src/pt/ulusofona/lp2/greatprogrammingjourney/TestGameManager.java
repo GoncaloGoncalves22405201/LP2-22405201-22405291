@@ -79,4 +79,43 @@ public class TestGameManager {
         };
         assertFalse(gm.createInitialBoard(players, -10));
     }
+
+    @Test
+    public void testCreateInitialBoard_CorInvalida() {
+        String[][] players = {{"1", "Ana", "C", "RED"}, {"2", "Bruno", "Java", "GREEN"}};
+        assertFalse(gm.createInitialBoard(players, 20));
+    }
+
+    @Test
+    public void testCreateInitialBoard_CoresDuplicadas() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "BLUE"}
+        };
+        assertFalse(gm.createInitialBoard(players, 20));
+    }
+
+    @Test
+    public void testCreateInitialBoard_LinguagensVazias() {
+        String[][] players = {{"1", "Ana", "", "BLUE"}, {"2", "Bruno", "Java", "GREEN"}};
+        assertFalse(gm.createInitialBoard(players, 20));
+    }
+
+    @Test
+    public void testCreateInitialBoard_WorldSizeMuitoPequeno() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        assertFalse(gm.createInitialBoard(players, 3));
+    }
+
+    @Test
+    public void testCreateInitialBoard_WorldSizeMinimo() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        assertTrue(gm.createInitialBoard(players, 4));
+    }
 }
