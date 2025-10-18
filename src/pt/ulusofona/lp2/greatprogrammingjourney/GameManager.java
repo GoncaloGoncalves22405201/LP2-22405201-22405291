@@ -16,4 +16,68 @@ public class GameManager {
         indiceJogadorAtual = 0;
         worldSize = 0;
     }
+
+    public boolean createInitialBoard(String[][] playerInfo, int worldSize) {
+        if (playerInfo == null || playerInfo.length == 0) {
+            return false;
+        }
+
+        if (playerInfo.length < 2 || playerInfo.length > 4) {
+            return false;
+        }
+
+        for (String[] jogador : playerInfo) {
+            if (jogador == null || jogador.length != 4) {
+                return false;
+            }
+        }
+
+        for (String[] jogador : playerInfo) {
+            if (jogador[0] == null || jogador[1] == null ||
+                    jogador[2] == null || jogador[3] == null) {
+                return false;
+            }
+        }
+
+        Set<Integer> idsUnicos = new HashSet<>();
+        for (String[] jogador : playerInfo) {
+            try {
+                int id = Integer.parseInt(jogador[0].trim());
+                if (id < 1 || !idsUnicos.add(id)) {
+                    return false;
+                }
+            } catch (NumberFormatException e) {
+                return false;
+            }
+        }
+
+        Set<String> nomesUnicos = new HashSet<>();
+        for (String[] jogador : playerInfo) {
+            String nome = jogador[1].trim();
+            if (nome.isEmpty() || !nomesUnicos.add(nome)) {
+                return false;
+            }
+        }
+
+        if (worldSize <= 0) {
+            return false;
+        }
+
+        this.worldSize = worldSize;
+        this.contadorTurnos = 0;
+        this.indiceJogadorAtual = 0;
+        this.jogadores = new ArrayList<>();
+
+        for (String[] info : playerInfo) {
+            int id = Integer.parseInt(info[0].trim());
+            String nome = info[1].trim();
+            String linguagens = info[2].trim();
+            String cor = info[3].trim();
+
+            Programmer p = new Programmer(id, nome, linguagens, cor);
+            jogadores.add(p);
+        }
+
+        return true;
+    }
 }
