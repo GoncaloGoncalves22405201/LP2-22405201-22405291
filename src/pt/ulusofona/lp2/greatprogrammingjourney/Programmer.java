@@ -25,4 +25,28 @@ public class Programmer {
     public String getNome() {
         return nome;
     }
+
+    public String getLinguagensFavoritas() {
+        return linguagensFavoritas;
+    }
+
+    public String getCor() {
+        return cor;
+    }
+
+    public int getPosicao() {
+        return posicao;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setPosicao(int posicao) {
+        this.posicao = posicao;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
 }

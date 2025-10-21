@@ -118,4 +118,64 @@ public class TestGameManager {
         };
         assertTrue(gm.createInitialBoard(players, 4));
     }
+
+    @Test
+    public void testMoveCurrentPlayer_SemInicializar() {
+        assertFalse(gm.moveCurrentPlayer(4));
+    }
+
+    @Test
+    public void testMoveCurrentPlayer_DadoInvalido() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        gm.createInitialBoard(players, 20);
+        assertFalse(gm.moveCurrentPlayer(0));
+        assertFalse(gm.moveCurrentPlayer(7));
+    }
+
+    @Test
+    public void testMoveCurrentPlayer_Valido() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        gm.createInitialBoard(players, 20);
+        assertTrue(gm.moveCurrentPlayer(3));
+    }
+
+    @Test
+    public void testGetCurrentPlayerID_Inicial() {
+        String[][] players = {
+                {"5", "Ana", "C", "BLUE"},
+                {"1", "Bruno", "Java", "GREEN"},
+                {"3", "Carlos", "Python", "PURPLE"}
+        };
+        gm.createInitialBoard(players, 20);
+        assertEquals(1, gm.getCurrentPlayerID());
+    }
+
+    @Test
+    public void testGetCurrentPlayerID_SemInicializar() {
+        assertEquals(-1, gm.getCurrentPlayerID());
+    }
+
+    @Test
+    public void testMoveCurrentPlayer_MudaTurno() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"3", "Bruno", "Java", "GREEN"},
+                {"5", "Carlos", "Python", "PURPLE"}
+        };
+        gm.createInitialBoard(players, 50);
+
+        assertEquals(1, gm.getCurrentPlayerID());
+        gm.moveCurrentPlayer(4);
+        assertEquals(3, gm.getCurrentPlayerID());
+        gm.moveCurrentPlayer(2);
+        assertEquals(5, gm.getCurrentPlayerID());
+        gm.moveCurrentPlayer(6);
+        assertEquals(1, gm.getCurrentPlayerID());
+    }
 }

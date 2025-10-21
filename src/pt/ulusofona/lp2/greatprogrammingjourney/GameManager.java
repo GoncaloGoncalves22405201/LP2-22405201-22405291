@@ -102,4 +102,46 @@ public class GameManager {
 
         return true;
     }
+
+    public int getCurrentPlayerID() {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return -1;
+        }
+
+        return jogadores.get(indiceJogadorAtual).getId();
+    }
+
+    public boolean moveCurrentPlayer(int nrSpaces) {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return false;
+        }
+
+        if (nrSpaces < 1 || nrSpaces > 6) {
+            return false;
+        }
+
+        Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
+        int novaPosicao = jogadorAtual.getPosicao() + nrSpaces;
+        jogadorAtual.setPosicao(novaPosicao);
+
+        contadorTurnos++;
+        avancarProximoJogador();
+
+        return true;
+    }
+
+    void avancarProximoJogador() {
+        indiceJogadorAtual++;
+        if (indiceJogadorAtual >= jogadores.size()) {
+            indiceJogadorAtual = 0;
+        }
+    }
+
+    public JPanel getAuthorsPanel() {
+        return null;
+    }
+
+    public HashMap<String, String> customizeBoard() {
+        return new HashMap<>();
+    }
 }
