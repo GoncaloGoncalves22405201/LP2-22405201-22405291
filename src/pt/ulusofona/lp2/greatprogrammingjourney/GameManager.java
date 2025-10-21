@@ -103,6 +103,22 @@ public class GameManager {
         return true;
     }
 
+    public String getImagePng(int nrSquare) {
+        if (worldSize == 0) {
+            return null;
+        }
+
+        if (nrSquare < 1 || nrSquare > worldSize) {
+            return null;
+        }
+
+        if (nrSquare == worldSize) {
+            return "glory.png";
+        }
+
+        return null;
+    }
+
     public String[] getProgrammerInfo(int id) {
         if (jogadores == null || jogadores.isEmpty()) {
             return null;
@@ -133,6 +149,73 @@ public class GameManager {
         info[5] = prog.getEstado();
 
         return info;
+    }
+
+    public String getProgrammerInfoAsStr(int id) {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return null;
+        }
+
+        Programmer prog = encontrarJogadorPorId(id);
+        if (prog == null) {
+            return null;
+        }
+
+        String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
+        Arrays.sort(linguagensArray);
+        String linguagensFormatadas = "";
+        for (int i = 0; i < linguagensArray.length; i++) {
+            linguagensFormatadas += linguagensArray[i];
+            if (i < linguagensArray.length - 1) {
+                linguagensFormatadas += "; ";
+            }
+        }
+
+        return prog.getId() + " | " + prog.getNome() + " | " +
+                prog.getPosicao() + " | " + linguagensFormatadas + " | " +
+                prog.getEstado();
+    }
+
+    public String[] getSlotInfo(int position) {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return null;
+        }
+
+        if (position < 1 || position > worldSize) {
+            return null;
+        }
+
+        ArrayList<Integer> idsNaPosicao = new ArrayList<>();
+        for (Programmer p : jogadores) {
+            if (p.getPosicao() == position) {
+                idsNaPosicao.add(p.getId());
+            }
+        }
+
+        Collections.sort(idsNaPosicao);
+
+        String[] resultado = new String[2];
+
+        if (idsNaPosicao.isEmpty()) {
+            resultado[0] = "";
+        } else {
+            String idsStr = "";
+            for (int i = 0; i < idsNaPosicao.size(); i++) {
+                idsStr += idsNaPosicao.get(i);
+                if (i < idsNaPosicao.size() - 1) {
+                    idsStr += ",";
+                }
+            }
+            resultado[0] = idsStr;
+        }
+
+        if (position == worldSize) {
+            resultado[1] = "glory.png";
+        } else {
+            resultado[1] = null;
+        }
+
+        return resultado;
     }
 
     public int getCurrentPlayerID() {
