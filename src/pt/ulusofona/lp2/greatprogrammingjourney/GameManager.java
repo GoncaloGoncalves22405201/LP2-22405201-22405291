@@ -103,6 +103,38 @@ public class GameManager {
         return true;
     }
 
+    public String[] getProgrammerInfo(int id) {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return null;
+        }
+
+        Programmer prog = encontrarJogadorPorId(id);
+        if (prog == null) {
+            return null;
+        }
+
+        String[] info = new String[6];
+        info[0] = String.valueOf(prog.getId());
+        info[1] = prog.getNome();
+        info[2] = prog.getCor();
+
+        String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
+        Arrays.sort(linguagensArray);
+        String linguagensOrdenadas = "";
+        for (int i = 0; i < linguagensArray.length; i++) {
+            linguagensOrdenadas += linguagensArray[i];
+            if (i < linguagensArray.length - 1) {
+                linguagensOrdenadas += ";";
+            }
+        }
+        info[3] = linguagensOrdenadas;
+
+        info[4] = String.valueOf(prog.getPosicao());
+        info[5] = prog.getEstado();
+
+        return info;
+    }
+
     public int getCurrentPlayerID() {
         if (jogadores == null || jogadores.isEmpty()) {
             return -1;
@@ -164,6 +196,15 @@ public class GameManager {
         if (indiceJogadorAtual >= jogadores.size()) {
             indiceJogadorAtual = 0;
         }
+    }
+
+    Programmer encontrarJogadorPorId(int id) {
+        for (Programmer p : jogadores) {
+            if (p.getId() == id) {
+                return p;
+            }
+        }
+        return null;
     }
 
     public JPanel getAuthorsPanel() {
