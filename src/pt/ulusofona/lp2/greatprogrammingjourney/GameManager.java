@@ -120,14 +120,43 @@ public class GameManager {
             return false;
         }
 
+        if (gameIsOver()) {
+            return false;
+        }
+
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
+
         int novaPosicao = jogadorAtual.getPosicao() + nrSpaces;
+
+        if (novaPosicao > worldSize) {
+            int excesso = novaPosicao - worldSize;
+            novaPosicao = worldSize - excesso;
+
+            if (novaPosicao < 1) {
+                novaPosicao = 1;
+            }
+        }
+
         jogadorAtual.setPosicao(novaPosicao);
 
         contadorTurnos++;
         avancarProximoJogador();
 
         return true;
+    }
+
+    public boolean gameIsOver() {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return false;
+        }
+
+        for (Programmer p : jogadores) {
+            if (p.getPosicao() >= worldSize) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     void avancarProximoJogador() {

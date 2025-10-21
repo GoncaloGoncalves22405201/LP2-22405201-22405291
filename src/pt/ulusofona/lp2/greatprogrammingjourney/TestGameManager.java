@@ -178,4 +178,19 @@ public class TestGameManager {
         gm.moveCurrentPlayer(6);
         assertEquals(1, gm.getCurrentPlayerID());
     }
+
+    @Test
+    public void testGameIsOver_Inicial() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        gm.createInitialBoard(players, 20);
+        assertFalse(gm.gameIsOver());
+    }
+
+    @Test
+    public void testGameIsOver_SemInicializar() {
+        assertFalse(gm.gameIsOver());
+    }
 }
