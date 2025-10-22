@@ -211,4 +211,85 @@ public class TestGameManager {
         assertEquals("1", info[4]);
         assertEquals("Em Jogo", info[5]);
     }
+
+    @Test
+    public void testGetProgrammerInfoAsStr_Formato() {
+        String[][] players = {
+                {"1", "Ana", "C;Python;Java", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        gm.createInitialBoard(players, 20);
+
+        String info = gm.getProgrammerInfoAsStr(1);
+        assertEquals("1 | Ana | 1 | C; Java; Python | Em Jogo", info);
+    }
+
+    @Test
+    public void testGetSlotInfo_PosicaoInicial() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"},
+                {"3", "Carlos", "Python", "PURPLE"}
+        };
+        gm.createInitialBoard(players, 20);
+
+        String[] info = gm.getSlotInfo(1);
+        assertNotNull(info);
+        assertEquals("1,2,3", info[0]);
+    }
+
+    @Test
+    public void testGetSlotInfo_CasaVazia() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        gm.createInitialBoard(players, 20);
+
+        String[] info = gm.getSlotInfo(10);
+        assertNotNull(info);
+        assertEquals("", info[0]);
+        assertNull(info[1]);
+    }
+
+    @Test
+    public void testGetImagePng_CasaFinal() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        gm.createInitialBoard(players, 100);
+
+        assertEquals("glory.png", gm.getImagePng(100));
+    }
+
+    @Test
+    public void testGetGameResults_JogoNaoTerminou() {
+        String[][] players = {
+                {"1", "Ana", "C", "BLUE"},
+                {"2", "Bruno", "Java", "GREEN"}
+        };
+        gm.createInitialBoard(players, 20);
+
+        ArrayList<String> results = gm.getGameResults();
+        assertTrue(results.isEmpty());
+    }
+
+    @Test
+    public void testGetGameResults_SemInicializar() {
+        ArrayList<String> results = gm.getGameResults();
+        assertTrue(results.isEmpty());
+    }
+
+    @Test
+    public void testCustomizeBoard_RetornaHashMapVazio() {
+        HashMap<String, String> custom = gm.customizeBoard();
+        assertNotNull(custom);
+        assertTrue(custom.isEmpty());
+    }
+
+    @Test
+    public void testGetAuthorsPanel_RetornaNull() {
+        assertNull(gm.getAuthorsPanel());
+    }
 }
