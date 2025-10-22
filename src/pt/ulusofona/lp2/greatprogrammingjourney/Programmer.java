@@ -13,7 +13,13 @@ public class Programmer {
         this.id = id;
         this.nome = nome;
         this.linguagensFavoritas = linguagens;
-        this.cor = cor;
+
+        if (cor != null && !cor.isEmpty()) {
+            this.cor = cor.charAt(0) + cor.substring(1).toLowerCase();
+        } else {
+            this.cor = cor;
+        }
+
         this.posicao = 1;
         this.estado = "Em Jogo";
     }
