@@ -84,7 +84,7 @@ public class GameManager {
         }
 
         this.worldSize = worldSize;
-        this.contadorTurnos = 0;
+        this.contadorTurnos = 1;
         this.indiceJogadorAtual = 0;
         this.jogadores = new ArrayList<>();
 
