@@ -332,7 +332,7 @@ public class GameManager {
         });
 
         for (Programmer p : restantes) {
-            resultados.add(p.getNome() + " - " + p.getPosicao());
+            resultados.add(p.getNome() + " " + p.getPosicao());
         }
 
         return resultados;
