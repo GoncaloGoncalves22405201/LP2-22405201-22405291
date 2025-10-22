@@ -161,13 +161,13 @@ public class GameManager {
     }
 
     public String getProgrammerInfoAsStr(int id) {
-        if (jogadores == null || jogadores.isEmpty() || id <= 0) {
-            return "";
+        if (jogadores == null || jogadores.isEmpty()) {
+            return null;
         }
 
         Programmer prog = encontrarJogadorPorId(id);
         if (prog == null) {
-            return "";
+            return null;
         }
 
         String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
@@ -317,15 +317,21 @@ public class GameManager {
         resultados.add("");
         resultados.add("RESTANTES");
 
-        ArrayList<Programmer> ranking = new ArrayList<>(jogadores);
-        ranking.sort((p1, p2) -> {
+        ArrayList<Programmer> restantes = new ArrayList<>();
+        for (Programmer p : jogadores) {
+            if (p.getPosicao() < worldSize) {
+                restantes.add(p);
+            }
+        }
+
+        restantes.sort((p1, p2) -> {
             if (p2.getPosicao() != p1.getPosicao()) {
                 return Integer.compare(p2.getPosicao(), p1.getPosicao());
             }
             return Integer.compare(p1.getId(), p2.getId());
         });
 
-        for (Programmer p : ranking) {
+        for (Programmer p : restantes) {
             resultados.add(p.getNome() + " - " + p.getPosicao());
         }
 
