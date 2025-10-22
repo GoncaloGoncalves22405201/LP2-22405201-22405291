@@ -317,7 +317,7 @@ public class GameManager {
         }
 
         resultados.add("");
-        resultados.add("RANKING");
+        resultados.add("RESTANTES");
 
         ArrayList<Programmer> ranking = new ArrayList<>(jogadores);
         ranking.sort((p1, p2) -> {
