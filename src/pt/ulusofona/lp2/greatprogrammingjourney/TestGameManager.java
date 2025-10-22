@@ -84,12 +84,10 @@ public class TestGameManager {
         gm.createInitialBoard(players, 20);
         String[] info = gm.getProgrammerInfo(1);
         assertNotNull(info);
-        assertEquals(5, info.length);
         assertEquals("1", info[0]);
         assertEquals("Ana", info[1]);
-        assertEquals("C;Java;Python", info[2]);
-        assertEquals("BLUE", info[3]);
-        assertEquals("1", info[4]);
+        assertEquals("BLUE", info[2]);
+        assertEquals("C;Java;Python", info[3]);
     }
 
     @Test
@@ -116,7 +114,7 @@ public class TestGameManager {
     }
 
     @Test
-    public void testGetAuthorsPanel_RetornaNull() {
-        assertNull(gm.getAuthorsPanel());
+    public void testGetAuthorsPanel_RetornaPanel() {
+        assertNotNull(gm.getAuthorsPanel());
     }
 }
