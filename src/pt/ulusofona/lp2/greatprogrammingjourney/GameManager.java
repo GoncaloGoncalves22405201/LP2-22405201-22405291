@@ -103,6 +103,7 @@ public class GameManager {
                         p.setPosicao(posicao);
                     }
                 } catch (NumberFormatException e) {
+                    // posicao invalida ignorada
                 }
             }
 
