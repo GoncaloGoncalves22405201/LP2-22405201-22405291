@@ -27,7 +27,7 @@ public class GameManager {
         }
 
         for (String[] jogador : playerInfo) {
-            if (jogador == null || (jogador.length != 4 && jogador.length != 5)) {
+            if (jogador == null || jogador.length != 4) {
                 return false;
             }
         }
@@ -69,7 +69,7 @@ public class GameManager {
         Set<String> coresValidas = Set.of("BLUE", "GREEN", "PURPLE", "BROWN");
         Set<String> coresUsadas = new HashSet<>();
         for (String[] jogador : playerInfo) {
-            String cor = jogador[3].trim().toUpperCase();
+            String cor = jogador[3].trim();
             if (cor.isEmpty() || !coresValidas.contains(cor) || !coresUsadas.add(cor)) {
                 return false;
             }
@@ -92,20 +92,9 @@ public class GameManager {
             int id = Integer.parseInt(info[0].trim());
             String nome = info[1].trim();
             String linguagens = info[2].trim();
-            String cor = info[3].trim().toUpperCase();
+            String cor = info[3].trim();
 
             Programmer p = new Programmer(id, nome, linguagens, cor);
-
-            if (info.length == 5) {
-                try {
-                    int posicao = Integer.parseInt(info[4].trim());
-                    if (posicao >= 1 && posicao <= worldSize) {
-                        p.setPosicao(posicao);
-                    }
-                } catch (NumberFormatException e) {
-                }
-            }
-
             jogadores.add(p);
         }
 
@@ -131,19 +120,18 @@ public class GameManager {
     }
 
     public String[] getProgrammerInfo(int id) {
-        if (jogadores == null || jogadores.isEmpty() || id <= 0) {
-            return new String[]{"0", "", "BLUE", "", "1", "Em Jogo"};
+        if (jogadores == null || jogadores.isEmpty()) {
+            return new String[]{"0", "", "", "", "1"};
         }
 
         Programmer prog = encontrarJogadorPorId(id);
         if (prog == null) {
-            return new String[]{"0", "", "BLUE", "", "1", "Em Jogo"};
+            return null;
         }
 
-        String[] info = new String[6];
+        String[] info = new String[5];
         info[0] = String.valueOf(prog.getId());
         info[1] = prog.getNome();
-        info[2] = prog.getCor();
 
         String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
         Arrays.sort(linguagensArray);
@@ -154,22 +142,21 @@ public class GameManager {
                 linguagensOrdenadas += ";";
             }
         }
-        info[3] = linguagensOrdenadas;
-
+        info[2] = linguagensOrdenadas;
+        info[3] = prog.getCor();
         info[4] = String.valueOf(prog.getPosicao());
-        info[5] = prog.getEstado();
 
         return info;
     }
 
     public String getProgrammerInfoAsStr(int id) {
-        if (jogadores == null || jogadores.isEmpty() || id <= 0) {
+        if (jogadores == null || jogadores.isEmpty()) {
             return "";
         }
 
         Programmer prog = encontrarJogadorPorId(id);
         if (prog == null) {
-            return "";
+            return null;
         }
 
         String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
@@ -193,7 +180,7 @@ public class GameManager {
         }
 
         if (position < 1 || position > worldSize) {
-            return new String[]{"", null};
+            return null;
         }
 
         ArrayList<Integer> idsNaPosicao = new ArrayList<>();
@@ -335,12 +322,7 @@ public class GameManager {
     }
 
     public JPanel getAuthorsPanel() {
-        JPanel panel = new JPanel();
-
-        panel.add(new JLabel("Autor: a22405201 - Gonçalo Gonçalves"));
-        panel.add(new JLabel("Autor: a22405291 - Lourenço Madeira"));
-
-        return panel;
+        return null;
     }
 
     public HashMap<String, String> customizeBoard() {
