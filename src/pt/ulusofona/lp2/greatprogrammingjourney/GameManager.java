@@ -103,7 +103,7 @@ public class GameManager {
                         p.setPosicao(posicao);
                     }
                 } catch (NumberFormatException e) {
-                    // posicao invalida ignorada
+                   return false;
                 }
             }
 
@@ -192,7 +192,7 @@ public class GameManager {
         }
 
         if (position < 1 || position > worldSize) {
-            return new String[]{"", null};
+            return null;
         }
 
         ArrayList<Integer> idsNaPosicao = new ArrayList<>();
@@ -368,4 +368,5 @@ public class GameManager {
         return null;
     }
 }
+
 
