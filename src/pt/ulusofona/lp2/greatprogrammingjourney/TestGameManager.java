@@ -1,8 +1,8 @@
 package pt.ulusofona.lp2.greatprogrammingjourney;
-
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
+
 
 public class TestGameManager {
 
