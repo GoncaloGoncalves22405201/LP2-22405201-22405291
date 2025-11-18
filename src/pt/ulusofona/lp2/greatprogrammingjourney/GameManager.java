@@ -676,6 +676,15 @@ public class GameManager {
         return null;
     }
 
+    BoardElement getElementoNaPosicao(int posicao) {
+        for (BoardElement e : elementos) {
+            if (e.getPosition() == posicao) {
+                return e;
+            }
+        }
+        return null;
+    }
+
     BoardElement getAbismoNaPosicao(int posicao) {
         for (BoardElement e : elementos) {
             if (e.getPosition() == posicao && e.isAbyss()) {
@@ -692,6 +701,16 @@ public class GameManager {
             }
         }
         return null;
+    }
+
+    ArrayList<Programmer> getJogadoresNaPosicao(int posicao) {
+        ArrayList<Programmer> resultado = new ArrayList<>();
+        for (Programmer p : jogadores) {
+            if (p.getPosicao() == posicao) {
+                resultado.add(p);
+            }
+        }
+        return resultado;
     }
 
     public int contarJogadoresNaPosicao(int posicao) {
