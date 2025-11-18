@@ -1,0 +1,22 @@
+package pt.ulusofona.lp2.greatprogrammingjourney;
+
+public class UnknownAbyss extends Abyss {
+
+    public UnknownAbyss(int position) {
+        super(0, position);
+    }
+
+    @Override
+    public String getName() {
+        return "Unknown";
+    }
+
+    @Override
+    public String getImageName() {
+        return "unknownPiece.png";
+    }
+
+    @Override
+    public void applyEffect(Programmer programmer, GameManager gameManager) {
+    }
+}
