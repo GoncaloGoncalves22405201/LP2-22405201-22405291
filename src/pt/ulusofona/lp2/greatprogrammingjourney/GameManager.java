@@ -485,6 +485,129 @@ public class GameManager {
         return resultados;
     }
 
+    public void loadGame(File file) throws InvalidFileException, FileNotFoundException {
+        if (!file.exists()) {
+            throw new FileNotFoundException("Ficheiro não encontrado");
+        }
+
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String linha;
+
+            linha = br.readLine();
+            if (linha == null) throw new InvalidFileException("Ficheiro vazio");
+            this.worldSize = Integer.parseInt(linha.trim());
+
+            linha = br.readLine();
+            if (linha == null) throw new InvalidFileException("Formato inválido");
+            this.contadorTurnos = Integer.parseInt(linha.trim());
+
+            linha = br.readLine();
+            if (linha == null) throw new InvalidFileException("Formato inválido");
+            this.indiceJogadorAtual = Integer.parseInt(linha.trim());
+
+            linha = br.readLine();
+            if (linha == null) throw new InvalidFileException("Formato inválido");
+            this.lastDiceValue = Integer.parseInt(linha.trim());
+
+            this.jogadores = new ArrayList<>();
+            this.elementos = new ArrayList<>();
+
+            while ((linha = br.readLine()) != null) {
+                linha = linha.trim();
+                if (linha.isEmpty()) continue;
+
+                String[] partes = linha.split(":");
+                if (partes.length == 0) continue;
+
+                String tipo = partes[0];
+
+                if (tipo.equals("J")) {
+                    if (partes.length < 9) throw new InvalidFileException("Formato de jogador inválido");
+
+                    int id = Integer.parseInt(partes[1]);
+                    String nome = partes[2];
+
+                    int ultimoColon = partes[3].lastIndexOf(';');
+                    String linguagens;
+                    String cor;
+                    if (ultimoColon != -1) {
+                        linguagens = partes[3].substring(0, ultimoColon);
+                        cor = partes[3].substring(ultimoColon + 1);
+                    } else {
+                        linguagens = partes[3];
+                        cor = partes[4];
+                    }
+
+                    Programmer p = new Programmer(id, nome, linguagens, cor.toUpperCase());
+
+                    int posicao = Integer.parseInt(partes[4]);
+                    p.setPosicao(posicao);
+
+                    String[] ferramentasStr = partes[5].split(";");
+                    for (String f : ferramentasStr) {
+                        if (!f.trim().isEmpty() && !f.equals("No tools")) {
+                            int toolId = getToolIdByName(f.trim());
+                            if (toolId >= 0) {
+                                Tool tool = (Tool) criarElemento(1, toolId, 0);
+                                if (tool != null) {
+                                    p.adicionarFerramenta(tool);
+                                }
+                            }
+                        }
+                    }
+
+                    if (!partes[6].isEmpty()) {
+                        String[] historico = partes[6].split(",");
+                        ArrayList<Integer> hist = new ArrayList<>();
+                        for (String h : historico) {
+                            hist.add(Integer.parseInt(h.trim()));
+                        }
+                        p.setHistoricoPosicoes(hist);
+                    }
+
+                    p.setEstado(partes[7]);
+
+                    boolean alive = Boolean.parseBoolean(partes[8]);
+                    p.setAlive(alive);
+                    if (!alive) {
+                        p.setEstado("Derrotado");
+                    }
+
+                    if (partes[7].equals("Preso")) {
+                        p.setPreso(true);
+                    }
+
+                    jogadores.add(p);
+
+                } else if (tipo.equals("A")) {
+                    if (partes.length < 3) throw new InvalidFileException("Formato de abismo inválido");
+                    int id = Integer.parseInt(partes[1]);
+                    int pos = Integer.parseInt(partes[2]);
+                    BoardElement abismo = criarElemento(0, id, pos);
+                    if (abismo != null) {
+                        elementos.add(abismo);
+                    }
+
+                } else if (tipo.equals("T")) {
+                    if (partes.length < 3) throw new InvalidFileException("Formato de ferramenta inválido");
+                    int id = Integer.parseInt(partes[1]);
+                    int pos = Integer.parseInt(partes[2]);
+                    BoardElement tool = criarElemento(1, id, pos);
+                    if (tool != null) {
+                        elementos.add(tool);
+                    }
+                }
+            }
+
+            jogadores.sort((p1, p2) -> Integer.compare(p1.getId(), p2.getId()));
+
+        } catch (NumberFormatException e) {
+            throw new InvalidFileException("Formato de números inválido");
+        } catch (IOException e) {
+            throw new InvalidFileException("Erro ao ler ficheiro");
+        }
+    }
+
     void avancarProximoJogador() {
         do {
             indiceJogadorAtual++;
@@ -537,5 +660,17 @@ public class GameManager {
 
     public int getContadorTurnos() {
         return contadorTurnos;
+    }
+
+    int getToolIdByName(String nome) {
+        switch (nome) {
+            case "Herança": return 0;
+            case "Programação Funcional": return 1;
+            case "Testes Unitários": return 2;
+            case "Debugging": return 3;
+            case "Optimização": return 4;
+            case "Integração": return 5;
+            default: return -1;
+        }
     }
 }
