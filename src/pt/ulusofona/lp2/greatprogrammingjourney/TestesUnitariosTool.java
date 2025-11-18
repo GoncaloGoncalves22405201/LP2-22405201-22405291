@@ -8,7 +8,7 @@ public class TestesUnitariosTool extends Tool {
 
     @Override
     public String getName() {
-        return "Testes Unitários";
+        return "Testes UnitÃ¡rios";
     }
 
     @Override
@@ -21,4 +21,3 @@ public class TestesUnitariosTool extends Tool {
         return abyssId == 2;
     }
 }
-
