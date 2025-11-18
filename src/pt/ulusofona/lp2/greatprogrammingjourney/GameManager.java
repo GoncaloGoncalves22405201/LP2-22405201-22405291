@@ -282,6 +282,46 @@ public class GameManager {
         return resultado;
     }
 
+    public String[] getSlotInfo(int position) {
+        if (position < 1 || position > worldSize) {
+            return null;
+        }
+
+        String[] info = new String[3];
+        info[0] = "";
+        info[1] = "";
+        info[2] = "0";
+
+        BoardElement abismo = getAbismoNaPosicao(position);
+        if (abismo != null) {
+            info[0] = abismo.getType();
+            info[1] = abismo.getName();
+        }
+
+        BoardElement ferramenta = getFerramentaNaPosicao(position);
+        if (ferramenta != null) {
+            info[0] = ferramenta.getType();
+            info[1] = ferramenta.getName();
+        }
+
+        int numJogadores = contarJogadoresNaPosicao(position);
+        info[2] = String.valueOf(numJogadores);
+
+        return info;
+    }
+
+    public int getCurrentPlayerID() {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return -1;
+        }
+
+        if (indiceJogadorAtual < 0 || indiceJogadorAtual >= jogadores.size()) {
+            return -1;
+        }
+
+        return jogadores.get(indiceJogadorAtual).getId();
+    }
+
     Programmer encontrarJogadorPorId(int id) {
         for (Programmer p : jogadores) {
             if (p.getId() == id) {
@@ -289,6 +329,34 @@ public class GameManager {
             }
         }
         return null;
+    }
+
+    BoardElement getAbismoNaPosicao(int posicao) {
+        for (BoardElement e : elementos) {
+            if (e.getPosition() == posicao && e.isAbyss()) {
+                return e;
+            }
+        }
+        return null;
+    }
+
+    BoardElement getFerramentaNaPosicao(int posicao) {
+        for (BoardElement e : elementos) {
+            if (e.getPosition() == posicao && e.isTool()) {
+                return e;
+            }
+        }
+        return null;
+    }
+
+    public int contarJogadoresNaPosicao(int posicao) {
+        int count = 0;
+        for (Programmer p : jogadores) {
+            if (p.getPosicao() == posicao) {
+                count++;
+            }
+        }
+        return count;
     }
 
     public int getLastDiceValue() {
