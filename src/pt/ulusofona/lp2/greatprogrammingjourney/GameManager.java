@@ -193,6 +193,71 @@ public class GameManager {
         return null;
     }
 
+    public String getImagePng(int nrSquare) {
+        if (worldSize == 0) {
+            return null;
+        }
+
+        if (nrSquare < 1 || nrSquare > worldSize) {
+            return null;
+        }
+
+        if (nrSquare == worldSize) {
+            return "glory.png";
+        }
+
+        if (elementos == null) {
+            return null;
+        }
+
+        for (BoardElement elemento : elementos) {
+            if (elemento.getPosition() == nrSquare) {
+                return elemento.getImageName();
+            }
+        }
+
+        return null;
+    }
+
+    public String[] getProgrammerInfo(int id) {
+        String[] info = new String[7];
+        info[0] = "0";
+        info[1] = "";
+        info[2] = "";
+        info[3] = "";
+        info[4] = "1";
+        info[5] = "";
+        info[6] = "";
+
+        if (jogadores == null || jogadores.isEmpty()) {
+            return info;
+        }
+
+        Programmer prog = encontrarJogadorPorId(id);
+        if (prog == null) {
+            return info;
+        }
+
+        info[0] = String.valueOf(prog.getId());
+        info[1] = prog.getNome();
+        info[2] = prog.getLinguagensFavoritas();
+        info[3] = prog.getCor();
+        info[4] = String.valueOf(prog.getPosicao());
+        info[5] = prog.getEstado();
+        info[6] = prog.getFerramentasAsString();
+
+        return info;
+    }
+
+    Programmer encontrarJogadorPorId(int id) {
+        for (Programmer p : jogadores) {
+            if (p.getId() == id) {
+                return p;
+            }
+        }
+        return null;
+    }
+
     public int getLastDiceValue() {
         return lastDiceValue;
     }
