@@ -407,6 +407,84 @@ public class GameManager {
         return "Nada aconteceu";
     }
 
+    public boolean gameIsOver() {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return false;
+        }
+
+        int jogadoresVivos = 0;
+        for (Programmer p : jogadores) {
+            if (p.isAlive()) {
+                jogadoresVivos++;
+                if (p.getPosicao() == worldSize) {
+                    return true;
+                }
+            }
+        }
+
+        if (jogadoresVivos <= 1) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public ArrayList<String> getGameResults() {
+        ArrayList<String> resultados = new ArrayList<>();
+
+        if (jogadores == null || jogadores.isEmpty()) {
+            return resultados;
+        }
+
+        ArrayList<Programmer> vencedores = new ArrayList<>();
+        for (Programmer p : jogadores) {
+            if (p.getPosicao() == worldSize && p.isAlive()) {
+                vencedores.add(p);
+            }
+        }
+
+        if (!vencedores.isEmpty()) {
+            vencedores.sort((p1, p2) -> {
+                int ferramentas = Integer.compare(p2.getFerramentas().size(), p1.getFerramentas().size());
+                if (ferramentas != 0) return ferramentas;
+                return Integer.compare(p1.getId(), p2.getId());
+            });
+
+            for (Programmer p : vencedores) {
+                resultados.add(p.getNome() + ":" + p.getId() + ":" + worldSize + ":" +
+                        p.getFerramentas().size() + ":Vencedor");
+            }
+        }
+
+        ArrayList<Programmer> derrotados = new ArrayList<>();
+        for (Programmer p : jogadores) {
+            if (p.getPosicao() != worldSize) {
+                derrotados.add(p);
+            }
+        }
+
+        derrotados.sort((p1, p2) -> {
+            boolean p1Vivo = p1.isAlive();
+            boolean p2Vivo = p2.isAlive();
+            if (p1Vivo != p2Vivo) return p2Vivo ? 1 : -1;
+
+            int posicao = Integer.compare(p2.getPosicao(), p1.getPosicao());
+            if (posicao != 0) return posicao;
+
+            int ferramentas = Integer.compare(p2.getFerramentas().size(), p1.getFerramentas().size());
+            if (ferramentas != 0) return ferramentas;
+
+            return Integer.compare(p1.getId(), p2.getId());
+        });
+
+        for (Programmer p : derrotados) {
+            resultados.add(p.getNome() + ":" + p.getId() + ":" + p.getPosicao() + ":" +
+                    p.getFerramentas().size() + ":" + p.getEstado());
+        }
+
+        return resultados;
+    }
+
     void avancarProximoJogador() {
         do {
             indiceJogadorAtual++;
