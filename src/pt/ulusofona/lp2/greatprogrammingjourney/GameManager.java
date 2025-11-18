@@ -322,6 +322,50 @@ public class GameManager {
         return jogadores.get(indiceJogadorAtual).getId();
     }
 
+    public boolean moveCurrentPlayer(int nrSpaces) {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return false;
+        }
+
+        if (nrSpaces < 1 || nrSpaces > 6) {
+            return false;
+        }
+
+        Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
+
+        if (!jogadorAtual.isAlive()) {
+            return false;
+        }
+
+        if (jogadorAtual.isPreso()) {
+            jogadorAtual.setPreso(false);
+            jogadorAtual.setEstado("Em Jogo");
+            avancarProximoJogador();
+            contadorTurnos++;
+            return true;
+        }
+
+        lastDiceValue = nrSpaces;
+
+        int novaPosicao = jogadorAtual.getPosicao() + nrSpaces;
+        if (novaPosicao > worldSize) {
+            novaPosicao = worldSize;
+        }
+
+        jogadorAtual.setPosicao(novaPosicao);
+
+        return true;
+    }
+
+    void avancarProximoJogador() {
+        do {
+            indiceJogadorAtual++;
+            if (indiceJogadorAtual >= jogadores.size()) {
+                indiceJogadorAtual = 0;
+            }
+        } while (!jogadores.get(indiceJogadorAtual).isAlive());
+    }
+
     Programmer encontrarJogadorPorId(int id) {
         for (Programmer p : jogadores) {
             if (p.getId() == id) {
