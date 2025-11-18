@@ -647,6 +647,17 @@ public class GameManager {
         }
     }
 
+    public JPanel getAuthorsPanel() {
+        JPanel panel = new JPanel();
+        panel.add(new JLabel("Autor: a22405201 - Gonçalo Gonçalves"));
+        panel.add(new JLabel("Autor: a22405291 - Lourenço Madeira"));
+        return panel;
+    }
+
+    public HashMap<String, String> customizeBoard() {
+        return new HashMap<>();
+    }
+
     void avancarProximoJogador() {
         do {
             indiceJogadorAtual++;
