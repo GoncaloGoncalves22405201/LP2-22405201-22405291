@@ -249,6 +249,39 @@ public class GameManager {
         return info;
     }
 
+    public String getProgrammerInfoAsStr(int id) {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return "";
+        }
+
+        Programmer prog = encontrarJogadorPorId(id);
+        if (prog == null) {
+            return "";
+        }
+
+        return prog.getId() + " | " + prog.getNome() + " | " +
+                prog.getPosicao() + " | " + prog.getCor() + " | " +
+                prog.getLinguagensFavoritas() + " | " + prog.getFerramentasAsString();
+    }
+
+    public String getProgrammersInfo() {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return "";
+        }
+
+        String resultado = "";
+        for (int i = 0; i < jogadores.size(); i++) {
+            Programmer p = jogadores.get(i);
+            resultado += p.getId() + " | " + p.getNome() + " | " +
+                    p.getPosicao() + " | " + p.getCor() + " | " +
+                    p.getLinguagensFavoritas() + " | " + p.getFerramentasAsString();
+            if (i < jogadores.size() - 1) {
+                resultado += "\n";
+            }
+        }
+        return resultado;
+    }
+
     Programmer encontrarJogadorPorId(int id) {
         for (Programmer p : jogadores) {
             if (p.getId() == id) {
