@@ -240,28 +240,48 @@ public class GameManager {
 
         info[0] = String.valueOf(prog.getId());
         info[1] = prog.getNome();
-        info[2] = prog.getLinguagensFavoritas();
+
+        String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
+        Arrays.sort(linguagensArray);
+        String linguagensOrdenadas = "";
+        for (int i = 0; i < linguagensArray.length; i++) {
+            linguagensOrdenadas += linguagensArray[i];
+            if (i < linguagensArray.length - 1) {
+                linguagensOrdenadas += ";";
+            }
+        }
+        info[2] = linguagensOrdenadas;
         info[3] = prog.getCor();
         info[4] = String.valueOf(prog.getPosicao());
-        info[5] = prog.getEstado();
-        info[6] = prog.getFerramentasAsString();
+        info[5] = prog.getFerramentasAsString();
+        info[6] = prog.getEstado();
 
         return info;
     }
 
     public String getProgrammerInfoAsStr(int id) {
         if (jogadores == null || jogadores.isEmpty()) {
-            return "";
+            return null;
         }
 
         Programmer prog = encontrarJogadorPorId(id);
         if (prog == null) {
-            return "";
+            return null;
+        }
+
+        String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
+        Arrays.sort(linguagensArray);
+        String linguagensFormatadas = "";
+        for (int i = 0; i < linguagensArray.length; i++) {
+            linguagensFormatadas += linguagensArray[i];
+            if (i < linguagensArray.length - 1) {
+                linguagensFormatadas += "; ";
+            }
         }
 
         return prog.getId() + " | " + prog.getNome() + " | " +
-                prog.getPosicao() + " | " + prog.getCor() + " | " +
-                prog.getLinguagensFavoritas() + " | " + prog.getFerramentasAsString();
+                prog.getPosicao() + " | " + linguagensFormatadas + " | " +
+                prog.getFerramentasAsString() + " | " + prog.getEstado();
     }
 
     public String getProgrammersInfo() {
@@ -270,53 +290,77 @@ public class GameManager {
         }
 
         String resultado = "";
-        for (int i = 0; i < jogadores.size(); i++) {
-            Programmer p = jogadores.get(i);
-            resultado += p.getId() + " | " + p.getNome() + " | " +
-                    p.getPosicao() + " | " + p.getCor() + " | " +
-                    p.getLinguagensFavoritas() + " | " + p.getFerramentasAsString();
-            if (i < jogadores.size() - 1) {
-                resultado += "\n";
+        boolean primeiro = true;
+
+        for (Programmer p : jogadores) {
+            if (p.isAlive()) {
+                if (!primeiro) {
+                    resultado += " | ";
+                }
+                resultado += p.getNome() + " : " + p.getFerramentasAsString();
+                primeiro = false;
             }
         }
+
         return resultado;
     }
 
     public String[] getSlotInfo(int position) {
+        String[] resultado = new String[3];
+        resultado[0] = "";
+        resultado[1] = "";
+        resultado[2] = "";
+
+        if (worldSize == 0) {
+            return resultado;
+        }
+
         if (position < 1 || position > worldSize) {
-            return null;
+            return resultado;
         }
 
-        String[] info = new String[3];
-        info[0] = "";
-        info[1] = "";
-        info[2] = "0";
-
-        BoardElement abismo = getAbismoNaPosicao(position);
-        if (abismo != null) {
-            info[0] = abismo.getType();
-            info[1] = abismo.getName();
+        if (jogadores == null) {
+            return resultado;
         }
 
-        BoardElement ferramenta = getFerramentaNaPosicao(position);
-        if (ferramenta != null) {
-            info[0] = ferramenta.getType();
-            info[1] = ferramenta.getName();
+        ArrayList<Integer> idsNaPosicao = new ArrayList<>();
+        for (Programmer p : jogadores) {
+            if (p.getPosicao() == position) {
+                idsNaPosicao.add(p.getId());
+            }
         }
 
-        int numJogadores = contarJogadoresNaPosicao(position);
-        info[2] = String.valueOf(numJogadores);
+        Collections.sort(idsNaPosicao);
 
-        return info;
+        if (idsNaPosicao.isEmpty()) {
+            resultado[0] = "";
+        } else {
+            String idsStr = "";
+            for (int i = 0; i < idsNaPosicao.size(); i++) {
+                idsStr += idsNaPosicao.get(i);
+                if (i < idsNaPosicao.size() - 1) {
+                    idsStr += ",";
+                }
+            }
+            resultado[0] = idsStr;
+        }
+
+        BoardElement elemento = getElementoNaPosicao(position);
+        if (elemento != null) {
+            resultado[1] = elemento.getName();
+            if (elemento.isAbyss()) {
+                resultado[2] = "A:" + elemento.getId();
+            } else if (elemento.isTool()) {
+                resultado[2] = "T:" + elemento.getId();
+            }
+        }
+
+        return resultado;
     }
 
     public int getCurrentPlayerID() {
         if (jogadores == null || jogadores.isEmpty()) {
-            return -1;
-        }
-
-        if (indiceJogadorAtual < 0 || indiceJogadorAtual >= jogadores.size()) {
-            return -1;
+            return 0;
         }
 
         return jogadores.get(indiceJogadorAtual).getId();
@@ -331,102 +375,138 @@ public class GameManager {
             return false;
         }
 
-        Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
-
-        if (!jogadorAtual.isAlive()) {
+        if (gameIsOver()) {
             return false;
         }
 
+        Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
+
         if (jogadorAtual.isPreso()) {
-            jogadorAtual.setPreso(false);
-            jogadorAtual.setEstado("Em Jogo");
             avancarProximoJogador();
-            contadorTurnos++;
-            return true;
+            return false;
         }
 
         lastDiceValue = nrSpaces;
 
         int novaPosicao = jogadorAtual.getPosicao() + nrSpaces;
+
         if (novaPosicao > worldSize) {
-            novaPosicao = worldSize;
+            int excesso = novaPosicao - worldSize;
+            novaPosicao = worldSize - excesso;
+
+            if (novaPosicao < 1) {
+                novaPosicao = 1;
+            }
         }
 
         jogadorAtual.setPosicao(novaPosicao);
+
+        contadorTurnos++;
 
         return true;
     }
 
     public String reactToAbyssOrTool() {
+        if (jogadores == null || jogadores.isEmpty()) {
+            return null;
+        }
+
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
         int posicaoAtual = jogadorAtual.getPosicao();
+        String mensagem = null;
+
+        ArrayList<Programmer> jogadoresNaPosicao = getJogadoresNaPosicao(posicaoAtual);
 
         BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
         if (ferramenta != null && ferramenta.isTool()) {
-            Tool tool = (Tool) ferramenta;
-            jogadorAtual.adicionarFerramenta(tool);
-            elementos.remove(ferramenta);
-            avancarProximoJogador();
-            contadorTurnos++;
-            return "Apanhou ferramenta " + tool.getName();
+            for (Programmer p : jogadoresNaPosicao) {
+                if (!p.possuiFerramenta(ferramenta.getId())) {
+                    p.adicionarFerramenta((Tool) ferramenta);
+                    if (p.getId() == jogadorAtual.getId()) {
+                        mensagem = "Jogador agarrou " + ferramenta.getName();
+                    }
+                }
+            }
+        }
+
+        for (Programmer jogadorPreso : jogadores) {
+            if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
+                jogadorPreso.setPreso(false);
+                jogadorPreso.setEstado("Em Jogo");
+            }
         }
 
         BoardElement abismo = getAbismoNaPosicao(posicaoAtual);
         if (abismo != null && abismo.isAbyss()) {
-            Abyss abyss = (Abyss) abismo;
+            if (abismo.getId() == 9) {
+                int numJogadores = contarJogadoresNaPosicao(posicaoAtual);
+                if (numJogadores >= 2) {
+                    for (Programmer p : jogadoresNaPosicao) {
+                        Tool ferramentaProtetora = p.getFerramentaProtetora(abismo.getId());
+                        if (ferramentaProtetora != null) {
+                            p.removerFerramenta(ferramentaProtetora);
+                        } else {
+                            int posicaoAntes = p.getPosicao();
+                            abismo.applyEffect(p, this);
+                            if (mensagem == null && p.getId() == jogadorAtual.getId()) {
+                                int casasRecuadas = posicaoAntes - p.getPosicao();
+                                if (casasRecuadas > 0) {
+                                    mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
+                if (ferramentaProtetora != null) {
+                    jogadorAtual.removerFerramenta(ferramentaProtetora);
+                    mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
+                } else {
+                    int posicaoAntes = jogadorAtual.getPosicao();
+                    abismo.applyEffect(jogadorAtual, this);
 
-            Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abyss.getId());
-            if (ferramentaProtetora != null) {
-                jogadorAtual.removerFerramenta(ferramentaProtetora);
-                avancarProximoJogador();
-                contadorTurnos++;
-                return "Escapou ao abismo " + abyss.getName() + " с " + ferramentaProtetora.getName();
+                    if (jogadorAtual.getEstado().equals("Derrotado")) {
+                        mensagem = "Jogador caiu em " + abismo.getName() + " e foi eliminado";
+                    } else if (jogadorAtual.getEstado().equals("Preso")) {
+                        mensagem = "Jogador caiu em " + abismo.getName() + " e ficou preso";
+                    } else if (posicaoAntes != jogadorAtual.getPosicao()) {
+                        int casasRecuadas = posicaoAntes - jogadorAtual.getPosicao();
+                        if (casasRecuadas > 0) {
+                            mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
+                        } else if (casasRecuadas < 0) {
+                            mensagem = "Jogador caiu em " + abismo.getName();
+                        } else {
+                            mensagem = "Jogador caiu em " + abismo.getName();
+                        }
+                    }
+                }
             }
-
-            int posicaoAntes = jogadorAtual.getPosicao();
-            abyss.applyEffect(jogadorAtual, this);
-            int posicaoDepois = jogadorAtual.getPosicao();
-
-            String mensagem = "Caiu no abismo " + abyss.getName();
-
-            if (!jogadorAtual.isAlive()) {
-                mensagem = "Caiu no abismo " + abyss.getName() + " e foi eliminado";
-            } else if (jogadorAtual.isPreso()) {
-                mensagem = "Caiu no abismo " + abyss.getName() + " e ficou preso";
-            } else if (posicaoDepois != posicaoAntes) {
-                mensagem = "Caiu no abismo " + abyss.getName() + " е recuou para " + posicaoDepois;
-            }
-
-            avancarProximoJogador();
-            contadorTurnos++;
-            return mensagem;
         }
 
         avancarProximoJogador();
-        contadorTurnos++;
-        return "Nada aconteceu";
-    }
 
+        return mensagem;
+    }
     public boolean gameIsOver() {
         if (jogadores == null || jogadores.isEmpty()) {
             return false;
         }
 
-        int jogadoresVivos = 0;
         for (Programmer p : jogadores) {
-            if (p.isAlive()) {
-                jogadoresVivos++;
-                if (p.getPosicao() == worldSize) {
-                    return true;
-                }
+            if (p.getPosicao() >= worldSize) {
+                return true;
             }
         }
 
-        if (jogadoresVivos <= 1) {
-            return true;
+        long jogadoresVivos = 0;
+        for (Programmer p : jogadores) {
+            if (p.isAlive()) {
+                jogadoresVivos++;
+            }
         }
 
-        return false;
+        return jogadoresVivos <= 1;
     }
 
     public ArrayList<String> getGameResults() {
@@ -436,50 +516,76 @@ public class GameManager {
             return resultados;
         }
 
-        ArrayList<Programmer> vencedores = new ArrayList<>();
+        if (!gameIsOver()) {
+            return resultados;
+        }
+
+        resultados.add("THE GREAT PROGRAMMING JOURNEY");
+        resultados.add("");
+        resultados.add("NR. DE TURNOS");
+        resultados.add(String.valueOf(contadorTurnos));
+        resultados.add("");
+        resultados.add("VENCEDOR");
+
+        Programmer vencedor = null;
         for (Programmer p : jogadores) {
-            if (p.getPosicao() == worldSize && p.isAlive()) {
-                vencedores.add(p);
+            if (p.getPosicao() >= worldSize) {
+                vencedor = p;
+                break;
             }
         }
 
-        if (!vencedores.isEmpty()) {
-            vencedores.sort((p1, p2) -> {
-                int ferramentas = Integer.compare(p2.getFerramentas().size(), p1.getFerramentas().size());
-                if (ferramentas != 0) return ferramentas;
-                return Integer.compare(p1.getId(), p2.getId());
-            });
-
-            for (Programmer p : vencedores) {
-                resultados.add(p.getNome() + ":" + p.getId() + ":" + worldSize + ":" +
-                        p.getFerramentas().size() + ":Vencedor");
+        if (vencedor != null) {
+            resultados.add(vencedor.getNome());
+        } else {
+            for (Programmer p : jogadores) {
+                if (p.isAlive()) {
+                    resultados.add(p.getNome());
+                    break;
+                }
             }
         }
 
-        ArrayList<Programmer> derrotados = new ArrayList<>();
+        resultados.add("");
+        resultados.add("RESTANTES");
+
+        ArrayList<Programmer> restantes = new ArrayList<>();
         for (Programmer p : jogadores) {
-            if (p.getPosicao() != worldSize) {
-                derrotados.add(p);
+            if (vencedor == null || p.getId() != vencedor.getId()) {
+                restantes.add(p);
             }
         }
 
-        derrotados.sort((p1, p2) -> {
-            boolean p1Vivo = p1.isAlive();
-            boolean p2Vivo = p2.isAlive();
-            if (p1Vivo != p2Vivo) return p2Vivo ? 1 : -1;
-
-            int posicao = Integer.compare(p2.getPosicao(), p1.getPosicao());
-            if (posicao != 0) return posicao;
-
-            int ferramentas = Integer.compare(p2.getFerramentas().size(), p1.getFerramentas().size());
-            if (ferramentas != 0) return ferramentas;
-
+        restantes.sort((p1, p2) -> {
+            if (p1.isAlive() && !p2.isAlive()) {
+                return -1;
+            }
+            if (!p1.isAlive() && p2.isAlive()) {
+                return 1;
+            }
+            if (!p1.isAlive() && !p2.isAlive()) {
+                int comp = Integer.compare(p1.getTurnoEliminacao(), p2.getTurnoEliminacao());
+                if (comp != 0) return comp;
+            }
+            if (p2.getPosicao() != p1.getPosicao()) {
+                return Integer.compare(p2.getPosicao(), p1.getPosicao());
+            }
             return Integer.compare(p1.getId(), p2.getId());
         });
 
-        for (Programmer p : derrotados) {
-            resultados.add(p.getNome() + ":" + p.getId() + ":" + p.getPosicao() + ":" +
-                    p.getFerramentas().size() + ":" + p.getEstado());
+        for (Programmer p : restantes) {
+            String[] linguagensArray = p.getLinguagensFavoritas().split(";");
+            Arrays.sort(linguagensArray);
+            String linguagens = "";
+            for (int i = 0; i < linguagensArray.length; i++) {
+                linguagens += linguagensArray[i];
+                if (i < linguagensArray.length - 1) {
+                    linguagens += ";";
+                }
+            }
+
+            resultados.add(p.getId() + " | " + p.getNome() + " | " + p.getPosicao() + " | " +
+                    p.getFerramentasAsString() + " | " + linguagens + " | " + p.getEstado());
         }
 
         return resultados;
