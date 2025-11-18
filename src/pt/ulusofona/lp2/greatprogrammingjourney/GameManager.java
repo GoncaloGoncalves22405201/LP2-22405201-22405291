@@ -120,7 +120,77 @@ public class GameManager {
             }
         }
 
+        this.worldSize = worldSize;
+        this.contadorTurnos = 1;
+        this.indiceJogadorAtual = 0;
+        this.jogadores = new ArrayList<>();
+        this.elementos = new ArrayList<>();
+
+        for (String[] info : playerInfo) {
+            int id = Integer.parseInt(info[0].trim());
+            String nome = info[1].trim();
+            String linguagens = info[2].trim();
+            String cor = info[3].trim().toUpperCase();
+
+            Programmer p = new Programmer(id, nome, linguagens, cor);
+
+            if (info.length == 5) {
+                try {
+                    int posicao = Integer.parseInt(info[4].trim());
+                    if (posicao >= 1 && posicao <= worldSize) {
+                        p.setPosicao(posicao);
+                    }
+                } catch (NumberFormatException e) {
+                    return false;
+                }
+            }
+
+            jogadores.add(p);
+        }
+
+        jogadores.sort((p1, p2) -> Integer.compare(p1.getId(), p2.getId()));
+
+        if (abyssesAndTools != null) {
+            for (String[] elemento : abyssesAndTools) {
+                int tipo = Integer.parseInt(elemento[0].trim());
+                int id = Integer.parseInt(elemento[1].trim());
+                int posicao = Integer.parseInt(elemento[2].trim());
+
+                BoardElement be = criarElemento(tipo, id, posicao);
+                if (be != null) {
+                    elementos.add(be);
+                }
+            }
+        }
+
         return true;
+    }
+
+    BoardElement criarElemento(int tipo, int id, int posicao) {
+        if (tipo == 0) {
+            switch (id) {
+                case 0: return new UnknownAbyss(posicao);
+                case 1: return new LogicalErrorAbyss(posicao);
+                case 2: return new ExceptionAbyss(posicao);
+                case 3: return new FileNotFoundExceptionAbyss(posicao);
+                case 4: return new CrashAbyss(posicao);
+                case 5: return new DuplicatedCodeAbyss(posicao);
+                case 6: return new SecondaryEffectsAbyss(posicao);
+                case 7: return new BlueScreenOfDeathAbyss(posicao);
+                case 8: return new InfiniteLoopAbyss(posicao);
+                case 9: return new SegmentationFaultAbyss(posicao);
+            }
+        } else if (tipo == 1) {
+            switch (id) {
+                case 0: return new HerancaTool(posicao);
+                case 1: return new ProgramacaoFuncionalTool(posicao);
+                case 2: return new TestesUnitariosTool(posicao);
+                case 3: return new DebuggingTool(posicao);
+                case 4: return new OptimizacaoTool(posicao);
+                case 5: return new IntegracaoTool(posicao);
+            }
+        }
+        return null;
     }
 
     public int getLastDiceValue() {
