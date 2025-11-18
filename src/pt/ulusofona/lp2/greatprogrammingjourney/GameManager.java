@@ -608,6 +608,45 @@ public class GameManager {
         }
     }
 
+    public boolean saveGame(File file) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
+            pw.println(worldSize);
+            pw.println(contadorTurnos);
+            pw.println(indiceJogadorAtual);
+            pw.println(lastDiceValue);
+
+            for (Programmer p : jogadores) {
+                String linha = "J:" + p.getId() + ":" + p.getNome() + ":" +
+                        p.getLinguagensFavoritas() + ";" + p.getCor() + ":" +
+                        p.getPosicao() + ":" + p.getFerramentasAsString() + ":";
+
+                String historico = "";
+                ArrayList<Integer> hist = p.getHistoricoPosicoes();
+                for (int i = 0; i < hist.size(); i++) {
+                    historico += hist.get(i);
+                    if (i < hist.size() - 1) {
+                        historico += ",";
+                    }
+                }
+                linha += historico + ":" + p.getEstado() + ":" + p.isAlive();
+
+                pw.println(linha);
+            }
+
+            for (BoardElement elemento : elementos) {
+                if (elemento.isAbyss()) {
+                    pw.println("A:" + elemento.getId() + ":" + elemento.getPosition());
+                } else if (elemento.isTool()) {
+                    pw.println("T:" + elemento.getId() + ":" + elemento.getPosition());
+                }
+            }
+
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
     void avancarProximoJogador() {
         do {
             indiceJogadorAtual++;
