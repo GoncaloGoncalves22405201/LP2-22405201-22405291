@@ -357,6 +357,56 @@ public class GameManager {
         return true;
     }
 
+    public String reactToAbyssOrTool() {
+        Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
+        int posicaoAtual = jogadorAtual.getPosicao();
+
+        BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
+        if (ferramenta != null && ferramenta.isTool()) {
+            Tool tool = (Tool) ferramenta;
+            jogadorAtual.adicionarFerramenta(tool);
+            elementos.remove(ferramenta);
+            avancarProximoJogador();
+            contadorTurnos++;
+            return "Apanhou ferramenta " + tool.getName();
+        }
+
+        BoardElement abismo = getAbismoNaPosicao(posicaoAtual);
+        if (abismo != null && abismo.isAbyss()) {
+            Abyss abyss = (Abyss) abismo;
+
+            Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abyss.getId());
+            if (ferramentaProtetora != null) {
+                jogadorAtual.removerFerramenta(ferramentaProtetora);
+                avancarProximoJogador();
+                contadorTurnos++;
+                return "Escapou ao abismo " + abyss.getName() + " с " + ferramentaProtetora.getName();
+            }
+
+            int posicaoAntes = jogadorAtual.getPosicao();
+            abyss.applyEffect(jogadorAtual, this);
+            int posicaoDepois = jogadorAtual.getPosicao();
+
+            String mensagem = "Caiu no abismo " + abyss.getName();
+
+            if (!jogadorAtual.isAlive()) {
+                mensagem = "Caiu no abismo " + abyss.getName() + " e foi eliminado";
+            } else if (jogadorAtual.isPreso()) {
+                mensagem = "Caiu no abismo " + abyss.getName() + " e ficou preso";
+            } else if (posicaoDepois != posicaoAntes) {
+                mensagem = "Caiu no abismo " + abyss.getName() + " е recuou para " + posicaoDepois;
+            }
+
+            avancarProximoJogador();
+            contadorTurnos++;
+            return mensagem;
+        }
+
+        avancarProximoJogador();
+        contadorTurnos++;
+        return "Nada aconteceu";
+    }
+
     void avancarProximoJogador() {
         do {
             indiceJogadorAtual++;
