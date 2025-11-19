@@ -185,9 +185,9 @@ public class GameManager {
                 case 0: return new HerancaTool(posicao);
                 case 1: return new ProgramacaoFuncionalTool(posicao);
                 case 2: return new UnitTestsTool(posicao);
-                case 3: return new DebuggingTool(posicao);
+                case 3: return new ExceptionHandlingTool(posicao);
                 case 4: return new OptimizacaoTool(posicao);
-                case 5: return new IntegracaoTool(posicao);
+                case 5: return new IDETool(posicao);
             }
         }
         return null;
@@ -280,8 +280,8 @@ public class GameManager {
         }
 
         return prog.getId() + " | " + prog.getNome() + " | " +
-                prog.getPosicao() + " | " + linguagensFormatadas + " | " +
-                prog.getFerramentasAsString() + " | " + prog.getEstado();
+                prog.getPosicao() + " | " + prog.getFerramentasAsString() + " | " +
+                linguagensFormatadas + " | " + prog.getEstado();
     }
 
     public String getProgrammersInfo() {
@@ -584,8 +584,8 @@ public class GameManager {
                 }
             }
 
-            resultados.add(p.getId() + " | " + p.getNome() + " | " + p.getPosicao() + " | " + linguagens
-                     + " | " + p.getFerramentasAsString() + " | " + p.getEstado());
+            resultados.add(p.getId() + " | " + p.getNome() + " | " + p.getPosicao() + " | " +
+                    p.getFerramentasAsString() + " | " + linguagens + " | " + p.getEstado());
         }
 
         return resultados;
@@ -842,9 +842,9 @@ public class GameManager {
             case "Herança": return 0;
             case "Programação Funcional": return 1;
             case "Testes Unitários": return 2;
-            case "Debugging": return 3;
+            case "Tratamento de Excepções": return 3;
             case "Optimização": return 4;
-            case "Integração": return 5;
+            case "IDE": return 5;
             default: return -1;
         }
     }

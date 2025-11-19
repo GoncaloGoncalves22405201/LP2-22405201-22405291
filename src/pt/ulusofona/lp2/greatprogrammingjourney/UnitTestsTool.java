@@ -8,7 +8,7 @@ public class UnitTestsTool extends Tool {
 
     @Override
     public String getName() {
-        return "Testes UnitÃ¡rios";
+        return "Testes Unitários";
     }
 
     @Override

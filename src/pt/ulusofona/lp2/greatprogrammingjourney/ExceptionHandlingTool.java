@@ -1,23 +1,23 @@
 package pt.ulusofona.lp2.greatprogrammingjourney;
 
-public class IntegracaoTool extends Tool {
+public class ExceptionHandlingTool extends Tool {
 
-    public IntegracaoTool(int position) {
-        super(5, position);
+    public ExceptionHandlingTool(int position) {
+        super(3, position);
     }
 
     @Override
     public String getName() {
-        return "Integração";
+        return "Tratamento de Excepções";
     }
 
     @Override
     public String getImageName() {
-        return "IDE.png";
+        return "catch.png";
     }
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 4;
+        return abyssId == 3;
     }
 }

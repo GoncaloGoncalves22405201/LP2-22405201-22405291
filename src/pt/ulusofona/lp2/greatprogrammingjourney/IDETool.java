@@ -1,23 +1,23 @@
 package pt.ulusofona.lp2.greatprogrammingjourney;
 
-public class DebuggingTool extends Tool {
+public class IDETool extends Tool {
 
-    public DebuggingTool(int position) {
-        super(3, position);
+    public IDETool(int position) {
+        super(5, position);
     }
 
     @Override
     public String getName() {
-        return "Debugging";
+        return "IDE";
     }
 
     @Override
     public String getImageName() {
-        return "catch.png";
+        return "IDE.png";
     }
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 3;
+        return abyssId == 4;
     }
 }
