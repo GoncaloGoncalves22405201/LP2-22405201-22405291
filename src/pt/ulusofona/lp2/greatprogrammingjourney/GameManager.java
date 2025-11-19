@@ -184,7 +184,7 @@ public class GameManager {
             switch (id) {
                 case 0: return new HerancaTool(posicao);
                 case 1: return new ProgramacaoFuncionalTool(posicao);
-                case 2: return new TestesUnitariosTool(posicao);
+                case 2: return new UnitTestsTool(posicao);
                 case 3: return new DebuggingTool(posicao);
                 case 4: return new OptimizacaoTool(posicao);
                 case 5: return new IntegracaoTool(posicao);
@@ -584,8 +584,8 @@ public class GameManager {
                 }
             }
 
-            resultados.add(p.getId() + " | " + p.getNome() + " | " + p.getPosicao() + " | " +
-                    p.getFerramentasAsString() + " | " + linguagens + " | " + p.getEstado());
+            resultados.add(p.getId() + " | " + p.getNome() + " | " + p.getPosicao() + " | " + linguagens
+                     + " | " + p.getFerramentasAsString() + " | " + p.getEstado());
         }
 
         return resultados;
