@@ -23,7 +23,7 @@ public class FileNotFoundExceptionAbyss extends Abyss {
 
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
-        int novaPosicao = programmer.getPosicao() - 3;  // MUDANÇA: era -1, agora é -3
+        int novaPosicao = programmer.getPosicao() - 3;
         if (novaPosicao < 1) {
             novaPosicao = 1;
         }

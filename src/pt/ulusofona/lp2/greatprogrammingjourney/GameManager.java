@@ -379,9 +379,11 @@ public class GameManager {
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
-        boolean somenteAssembly = true;
+        boolean somenteAssembly = linguagens.length > 0;
+
         for (String lang : linguagens) {
-            if (!lang.trim().equalsIgnoreCase("Assembly")) {
+            String langTrimmed = lang.trim();
+            if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
                 somenteAssembly = false;
                 break;
             }
