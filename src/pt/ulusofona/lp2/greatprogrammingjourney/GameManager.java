@@ -378,28 +378,9 @@ public class GameManager {
             return false;
         }
 
-        String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
-        boolean somenteAssembly = false;
-        int countLinguagens = 0;
+        String linguagens = jogadorAtual.getLinguagensFavoritas().trim();
 
-        for (String lang : linguagens) {
-            String langTrimmed = lang.trim();
-            if (!langTrimmed.isEmpty()) {
-                countLinguagens++;
-                if (langTrimmed.equalsIgnoreCase("Assembly")) {
-                    somenteAssembly = true;
-                } else {
-                    somenteAssembly = false;
-                    break;
-                }
-            }
-        }
-
-        if (countLinguagens == 0) {
-            somenteAssembly = false;
-        }
-
-        if (somenteAssembly && nrSpaces > 2) {
+        if (linguagens.equalsIgnoreCase("Assembly") && nrSpaces > 2) {
             avancarProximoJogador();
             return false;
         }
@@ -456,34 +437,36 @@ public class GameManager {
 
         BoardElement abismo = getAbismoNaPosicao(posicaoAtual);
         if (abismo != null && abismo.isAbyss()) {
-            if (abismo.getId() == 8) {
-                Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
-                if (ferramentaProtetora != null) {
-                    jogadorAtual.removerFerramenta(ferramentaProtetora);
-                    mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
-                } else {
-                    abismo.applyEffect(jogadorAtual, this);
-                    mensagem = "Jogador caiu em " + abismo.getName() + " e ficou preso";
-                }
-            } else if (abismo.getId() == 9) {
+            if (abismo.getId() == 8 || abismo.getId() == 9) {
                 int numJogadores = contarJogadoresNaPosicao(posicaoAtual);
-                if (numJogadores >= 2) {
-                    for (Programmer p : jogadoresNaPosicao) {
-                        Tool ferramentaProtetora = p.getFerramentaProtetora(abismo.getId());
+                if (numJogadores >= 2 || abismo.getId() == 8) {
+                    if (abismo.getId() == 8) {
+                        Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
                         if (ferramentaProtetora != null) {
-                            p.removerFerramenta(ferramentaProtetora);
-                            if (p.getId() == jogadorAtual.getId()) {
-                                mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
-                            }
+                            jogadorAtual.removerFerramenta(ferramentaProtetora);
+                            mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
                         } else {
-                            int posicaoAntes = p.getPosicao();
-                            abismo.applyEffect(p, this);
-                            if (p.getId() == jogadorAtual.getId()) {
-                                int casasRecuadas = posicaoAntes - p.getPosicao();
-                                if (casasRecuadas > 0) {
-                                    mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
-                                } else {
-                                    mensagem = "Jogador caiu em " + abismo.getName();
+                            abismo.applyEffect(jogadorAtual, this);
+                            mensagem = "Jogador caiu em " + abismo.getName() + " e ficou preso";
+                        }
+                    } else {
+                        for (Programmer p : jogadoresNaPosicao) {
+                            Tool ferramentaProtetora = p.getFerramentaProtetora(abismo.getId());
+                            if (ferramentaProtetora != null) {
+                                p.removerFerramenta(ferramentaProtetora);
+                                if (p.getId() == jogadorAtual.getId()) {
+                                    mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
+                                }
+                            } else {
+                                int posicaoAntes = p.getPosicao();
+                                abismo.applyEffect(p, this);
+                                if (p.getId() == jogadorAtual.getId()) {
+                                    int casasRecuadas = posicaoAntes - p.getPosicao();
+                                    if (casasRecuadas > 0) {
+                                        mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
+                                    } else {
+                                        mensagem = "Jogador caiu em " + abismo.getName();
+                                    }
                                 }
                             }
                         }
