@@ -17,7 +17,10 @@ public class DuplicatedCodeAbyss extends Abyss {
     public String getImageName() {
         return "duplicated-code.png";
     }
-
+    @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
         ArrayList<Integer> historico = programmer.getHistoricoPosicoes();

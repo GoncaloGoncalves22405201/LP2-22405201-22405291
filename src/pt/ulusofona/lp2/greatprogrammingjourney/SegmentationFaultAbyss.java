@@ -15,7 +15,10 @@ public class SegmentationFaultAbyss extends Abyss {
     public String getImageName() {
         return "core-dumped.png";
     }
-
+    @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
         int novaPosicao = programmer.getPosicao() - 3;

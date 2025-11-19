@@ -15,7 +15,10 @@ public class FileNotFoundExceptionAbyss extends Abyss {
     public String getImageName() {
         return "file-not-found-exception.png";
     }
-
+    @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
         int novaPosicao = programmer.getPosicao() - 3;

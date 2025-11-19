@@ -462,12 +462,10 @@ public class GameManager {
                         mensagem = "Jogador caiu em " + abismo.getName() + " e foi eliminado";
                     } else if (jogadorAtual.getEstado().equals("Preso")) {
                         mensagem = "Jogador caiu em " + abismo.getName() + " e ficou preso";
-                    } else if (posicaoAntes != jogadorAtual.getPosicao()) {
+                    } else {
                         int casasRecuadas = posicaoAntes - jogadorAtual.getPosicao();
                         if (casasRecuadas > 0) {
                             mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
-                        } else if (casasRecuadas < 0) {
-                            mensagem = "Jogador caiu em " + abismo.getName();
                         } else {
                             mensagem = "Jogador caiu em " + abismo.getName();
                         }
@@ -480,6 +478,7 @@ public class GameManager {
 
         return mensagem;
     }
+
     public boolean gameIsOver() {
         if (jogadores == null || jogadores.isEmpty()) {
             return false;

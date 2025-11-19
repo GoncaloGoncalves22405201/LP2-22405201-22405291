@@ -15,7 +15,10 @@ public class InfiniteLoopAbyss extends Abyss {
     public String getImageName() {
         return "infinite-loop.png";
     }
-
+    @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
         programmer.setPreso(true);

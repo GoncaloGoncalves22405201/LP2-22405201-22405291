@@ -15,7 +15,10 @@ public class CrashAbyss extends Abyss {
     public String getImageName() {
         return "crash.png";
     }
-
+    @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
         programmer.setPosicao(1);

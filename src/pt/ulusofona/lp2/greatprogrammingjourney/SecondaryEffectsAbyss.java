@@ -17,7 +17,10 @@ public class SecondaryEffectsAbyss extends Abyss {
     public String getImageName() {
         return "secondary-effects.png";
     }
-
+    @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
         ArrayList<Integer> historico = programmer.getHistoricoPosicoes();

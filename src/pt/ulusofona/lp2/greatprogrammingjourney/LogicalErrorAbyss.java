@@ -15,7 +15,10 @@ public class LogicalErrorAbyss extends Abyss {
     public String getImageName() {
         return "logic.png";
     }
-
+    @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
         int lastDice = gameManager.getLastDiceValue();

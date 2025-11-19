@@ -17,6 +17,10 @@ public class BlueScreenOfDeathAbyss extends Abyss {
     }
 
     @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
+    @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
         programmer.eliminar(gameManager.getContadorTurnos());
     }

@@ -15,7 +15,10 @@ public class UnknownAbyss extends Abyss {
     public String getImageName() {
         return "unknownPiece.png";
     }
-
+    @Override
+    public String toString() {
+        return "A " + getId() + " @ " + getPosition();
+    }
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
     }
