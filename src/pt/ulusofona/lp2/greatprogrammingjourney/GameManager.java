@@ -374,23 +374,25 @@ public class GameManager {
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
 
         if (jogadorAtual.isPreso()) {
-            avancarProximoJogador();
             return false;
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
-        boolean somenteAssembly = linguagens.length > 0;
+        boolean somenteAssembly = true;
 
-        for (String lang : linguagens) {
-            String langTrimmed = lang.trim();
-            if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
-                somenteAssembly = false;
-                break;
+        if (linguagens.length == 0) {
+            somenteAssembly = false;
+        } else {
+            for (String lang : linguagens) {
+                String langTrimmed = lang.trim();
+                if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
+                    somenteAssembly = false;
+                    break;
+                }
             }
         }
 
         if (somenteAssembly && nrSpaces > 2) {
-            avancarProximoJogador();
             return false;
         }
 
