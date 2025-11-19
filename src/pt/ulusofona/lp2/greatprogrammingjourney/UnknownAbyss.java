@@ -19,7 +19,13 @@ public class UnknownAbyss extends Abyss {
     public String toString() {
         return "A " + getId() + " @ " + getPosition();
     }
+
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
+        int novaPosicao = programmer.getPosicao() - 1;
+        if (novaPosicao < 1) {
+            novaPosicao = 1;
+        }
+        programmer.setPosicao(novaPosicao);
     }
 }

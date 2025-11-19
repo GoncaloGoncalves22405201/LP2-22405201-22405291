@@ -845,11 +845,11 @@ public class GameManager {
 
     int getToolIdByName(String nome) {
         switch (nome) {
-            case "Heranca": return 0;
+            case "Herança": return 0;
             case "Programação Funcional": return 1;
-            case "Testes unitarios": return 2;
-            case "Tratamento de Excepcoes": return 3;
-            case "Optimizacao": return 4;
+            case "Testes unitários": return 2;
+            case "Tratamento de Excepções": return 3;
+            case "Optimização": return 4;
             case "IDE": return 5;
             default: return -1;
         }
