@@ -8,7 +8,7 @@ public class HerancaTool extends Tool {
 
     @Override
     public String getName() {
-        return "HeranÃ§a";
+        return "Herança";
     }
 
     @Override

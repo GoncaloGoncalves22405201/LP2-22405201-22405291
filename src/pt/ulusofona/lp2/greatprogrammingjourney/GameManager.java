@@ -220,24 +220,16 @@ public class GameManager {
     }
 
     public String[] getProgrammerInfo(int id) {
-        String[] info = new String[7];
-        info[0] = "0";
-        info[1] = "";
-        info[2] = "";
-        info[3] = "";
-        info[4] = "1";
-        info[5] = "";
-        info[6] = "";
-
         if (jogadores == null || jogadores.isEmpty()) {
-            return info;
+            return null;
         }
 
         Programmer prog = encontrarJogadorPorId(id);
         if (prog == null) {
-            return info;
+            return null;
         }
 
+        String[] info = new String[7];
         info[0] = String.valueOf(prog.getId());
         info[1] = prog.getNome();
 
@@ -574,18 +566,7 @@ public class GameManager {
         });
 
         for (Programmer p : restantes) {
-            String[] linguagensArray = p.getLinguagensFavoritas().split(";");
-            Arrays.sort(linguagensArray);
-            String linguagens = "";
-            for (int i = 0; i < linguagensArray.length; i++) {
-                linguagens += linguagensArray[i];
-                if (i < linguagensArray.length - 1) {
-                    linguagens += ";";
-                }
-            }
-
-            resultados.add(p.getId() + " | " + p.getNome() + " | " + p.getPosicao() + " | " +
-                    p.getFerramentasAsString() + " | " + linguagens + " | " + p.getEstado());
+            resultados.add(p.getNome() + " " + p.getPosicao());
         }
 
         return resultados;
