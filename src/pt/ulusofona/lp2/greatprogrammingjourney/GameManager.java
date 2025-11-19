@@ -561,7 +561,7 @@ public class GameManager {
             if (p2.getPosicao() != p1.getPosicao()) {
                 return Integer.compare(p2.getPosicao(), p1.getPosicao());
             }
-            return Integer.compare(p1.getId(), p2.getId());
+            return p1.getNome().compareTo(p2.getNome());
         });
 
         for (Programmer p : restantes) {
