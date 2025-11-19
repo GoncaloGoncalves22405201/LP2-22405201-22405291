@@ -8,7 +8,7 @@ public class ExceptionHandlingTool extends Tool {
 
     @Override
     public String getName() {
-        return "Tratamento de Excepções";
+        return "Tratamento de Excepcoes";
     }
 
     @Override

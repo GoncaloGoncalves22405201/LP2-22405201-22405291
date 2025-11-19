@@ -8,7 +8,7 @@ public class OptimizacaoTool extends Tool {
 
     @Override
     public String getName() {
-        return "Optimização";
+        return "Optimizacao";
     }
 
     @Override

@@ -15,7 +15,10 @@ public abstract class Tool extends BoardElement {
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
     }
-
+    @Override
+    public String toString() {
+        return "T " + getId() + " @ " + getPosition();
+    }
     @Override
     public boolean isAbyss() {
         return false;
