@@ -1,8 +1,8 @@
 package pt.ulusofona.lp2.greatprogrammingjourney;
 
-public class TestesUnitariosTool extends Tool {
+public class UnitTests extends Tool {
 
-    public TestesUnitariosTool(int position) {
+    public UnitTests(int position) {
         super(2, position);
     }
 
