@@ -374,7 +374,6 @@ public class GameManager {
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
 
         if (jogadorAtual.isPreso()) {
-            contadorTurnos++;
             avancarProximoJogador();
             return false;
         }
@@ -391,22 +390,7 @@ public class GameManager {
         }
 
         if (somenteAssembly && nrSpaces > 2) {
-            lastDiceValue = nrSpaces;
-
-            int novaPosicao = jogadorAtual.getPosicao() + 2;
-
-            if (novaPosicao > worldSize) {
-                int excesso = novaPosicao - worldSize;
-                novaPosicao = worldSize - excesso;
-                if (novaPosicao < 1) {
-                    novaPosicao = 1;
-                }
-            }
-
-            jogadorAtual.setPosicao(novaPosicao);
-            contadorTurnos++;
             avancarProximoJogador();
-
             return false;
         }
 
@@ -424,7 +408,6 @@ public class GameManager {
         }
 
         jogadorAtual.setPosicao(novaPosicao);
-        contadorTurnos++;
 
         return true;
     }
