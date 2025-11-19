@@ -841,7 +841,7 @@ public class GameManager {
         switch (nome) {
             case "Herança": return 0;
             case "Programação Funcional": return 1;
-            case "Testes Unitários": return 2;
+            case "Testes unitários": return 2;
             case "Tratamento de Excepções": return 3;
             case "Optimização": return 4;
             case "IDE": return 5;

@@ -8,7 +8,7 @@ public class UnknownAbyss extends Abyss {
 
     @Override
     public String getName() {
-        return "Unknown";
+        return "Erro de sintaxe";
     }
 
     @Override
