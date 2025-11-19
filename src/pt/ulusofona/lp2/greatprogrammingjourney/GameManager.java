@@ -378,21 +378,32 @@ public class GameManager {
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
+
         boolean somenteAssembly = true;
+        boolean somenteC = true;
 
         if (linguagens.length == 0) {
             somenteAssembly = false;
+            somenteC = false;
         } else {
             for (String lang : linguagens) {
                 String langTrimmed = lang.trim();
-                if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
-                    somenteAssembly = false;
-                    break;
+                if (!langTrimmed.isEmpty()) {
+                    if (!langTrimmed.equalsIgnoreCase("Assembly")) {
+                        somenteAssembly = false;
+                    }
+                    if (!langTrimmed.equalsIgnoreCase("C")) {
+                        somenteC = false;
+                    }
                 }
             }
         }
 
         if (somenteAssembly && nrSpaces > 2) {
+            return false;
+        }
+
+        if (somenteC && nrSpaces > 3) {
             return false;
         }
 
@@ -425,6 +436,13 @@ public class GameManager {
 
         ArrayList<Programmer> jogadoresNaPosicao = getJogadoresNaPosicao(posicaoAtual);
 
+        for (Programmer jogadorPreso : jogadores) {
+            if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
+                jogadorPreso.setPreso(false);
+                jogadorPreso.setEstado("Em Jogo");
+            }
+        }
+
         BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
         if (ferramenta != null && ferramenta.isTool()) {
             for (Programmer p : jogadoresNaPosicao) {
@@ -436,13 +454,6 @@ public class GameManager {
                 } else if (p.getId() == jogadorAtual.getId()) {
                     mensagem = "Jogador agarrou " + ferramenta.getName();
                 }
-            }
-        }
-
-        for (Programmer jogadorPreso : jogadores) {
-            if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
-                jogadorPreso.setPreso(false);
-                jogadorPreso.setEstado("Em Jogo");
             }
         }
 
