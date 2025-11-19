@@ -13,7 +13,7 @@ public class IDETool extends Tool {
 
     @Override
     public String getImageName() {
-        return "IDE.png";
+        return "ide.png";
     }
 
     @Override

@@ -407,8 +407,6 @@ public class GameManager {
 
         jogadorAtual.setPosicao(novaPosicao);
 
-        contadorTurnos++;
-
         return true;
     }
 
@@ -431,6 +429,8 @@ public class GameManager {
                     if (p.getId() == jogadorAtual.getId()) {
                         mensagem = "Jogador agarrou " + ferramenta.getName();
                     }
+                } else if (p.getId() == jogadorAtual.getId()) {
+                    mensagem = "Jogador agarrou " + ferramenta.getName();
                 }
             }
         }
@@ -501,6 +501,7 @@ public class GameManager {
             }
         }
 
+        contadorTurnos++;
         avancarProximoJogador();
 
         return mensagem;
