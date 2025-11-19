@@ -498,10 +498,6 @@ public class GameManager {
             }
         }
 
-        if (mensagem == null) {
-            mensagem = "";
-        }
-
         contadorTurnos++;
         avancarProximoJogador();
 
