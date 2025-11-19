@@ -141,7 +141,7 @@ public class GameManager {
                         p.setPosicao(posicao);
                     }
                 } catch (NumberFormatException e) {
-                    return false;
+                   return false;
                 }
             }
 
