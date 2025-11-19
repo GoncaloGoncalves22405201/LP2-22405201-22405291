@@ -488,21 +488,6 @@ public class GameManager {
                             }
                         }
                     }
-                } else {
-                    Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
-                    if (ferramentaProtetora != null) {
-                        jogadorAtual.removerFerramenta(ferramentaProtetora);
-                        mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
-                    } else {
-                        int posicaoAntes = jogadorAtual.getPosicao();
-                        abismo.applyEffect(jogadorAtual, this);
-                        int casasRecuadas = posicaoAntes - jogadorAtual.getPosicao();
-                        if (casasRecuadas > 0) {
-                            mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
-                        } else {
-                            mensagem = "Jogador caiu em " + abismo.getName();
-                        }
-                    }
                 }
             } else {
                 Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
