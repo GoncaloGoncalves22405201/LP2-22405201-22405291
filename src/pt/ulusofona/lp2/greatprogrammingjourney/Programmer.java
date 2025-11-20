@@ -136,7 +136,7 @@ public class Programmer {
         for (int i = 0; i < ferramentas.size(); i++) {
             result += ferramentas.get(i).getName();
             if (i < ferramentas.size() - 1) {
-                result += ";";
+                result += "; ";
             }
         }
         return result;

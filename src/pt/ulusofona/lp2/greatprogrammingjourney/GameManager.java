@@ -233,7 +233,15 @@ public class GameManager {
         info[0] = String.valueOf(prog.getId());
         info[1] = prog.getNome();
 
-        String linguagensOrdenadas = prog.getLinguagensFavoritas();
+        String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
+        Arrays.sort(linguagensArray);
+        String linguagensOrdenadas = "";
+        for (int i = 0; i < linguagensArray.length; i++) {
+            linguagensOrdenadas += linguagensArray[i];
+            if (i < linguagensArray.length - 1) {
+                linguagensOrdenadas += ";";
+            }
+        }
         info[2] = linguagensOrdenadas;
         info[3] = prog.getCor();
         info[4] = String.valueOf(prog.getPosicao());
@@ -362,19 +370,28 @@ public class GameManager {
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
-        boolean temC = false;
-        boolean temOutras = false;
 
-        for (String lang : linguagens) {
-            String langTrimmed = lang.trim();
-            if (langTrimmed.equalsIgnoreCase("C")) {
-                temC = true;
-            } else if (!langTrimmed.isEmpty()) {
-                temOutras = true;
+        boolean primeiraLinguagemC = false;
+        if (linguagens.length > 0) {
+            String primeiraLinguagem = linguagens[0].trim();
+            if (primeiraLinguagem.equalsIgnoreCase("C")) {
+                primeiraLinguagemC = true;
             }
         }
 
-        if (temC && !temOutras && nrSpaces > 3) {
+        if (primeiraLinguagemC && nrSpaces > 3) {
+            return false;
+        }
+
+        boolean primeiraLinguagemAssembly = false;
+        if (linguagens.length > 0) {
+            String primeiraLinguagem = linguagens[0].trim();
+            if (primeiraLinguagem.equalsIgnoreCase("Assembly")) {
+                primeiraLinguagemAssembly = true;
+            }
+        }
+
+        if (primeiraLinguagemAssembly && nrSpaces > 2) {
             return false;
         }
 
@@ -415,8 +432,6 @@ public class GameManager {
                     if (p.getId() == jogadorAtual.getId()) {
                         mensagem = "Você recolheu a ferramenta " + ferramenta.getName() + ".";
                     }
-                } else if (p.getId() == jogadorAtual.getId()) {
-                    mensagem = "Você recolheu a ferramenta " + ferramenta.getName() + ".";
                 }
             }
         }
@@ -430,40 +445,23 @@ public class GameManager {
 
         BoardElement abismo = getAbismoNaPosicao(posicaoAtual);
         if (abismo != null && abismo.isAbyss()) {
-            if (abismo.getId() == 9) {
-                int numJogadores = contarJogadoresNaPosicao(posicaoAtual);
-                if (numJogadores >= 2) {
-                    for (Programmer p : jogadoresNaPosicao) {
-                        Tool ferramentaProtetora = p.getFerramentaProtetora(abismo.getId());
-                        if (ferramentaProtetora != null) {
-                            p.removerFerramenta(ferramentaProtetora);
-                            if (p.getId() == jogadorAtual.getId()) {
-                                mensagem = "O jogador usou a ferramenta " + ferramentaProtetora.getName() + " para evitar o abismo " + abismo.getName() + ".";
-                            }
-                        } else {
-                            abismo.applyEffect(p, this);
-                            if (p.getId() == jogadorAtual.getId()) {
-                                mensagem = "O jogador caiu no abismo " + abismo.getName() + " e sofreu seu efeito.";
-                            }
+            Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
+
+            if (ferramentaProtetora != null) {
+                jogadorAtual.removerFerramenta(ferramentaProtetora);
+                mensagem = "O jogador usou a ferramenta " + ferramentaProtetora.getName() + " para evitar o abismo " + abismo.getName() + ".";
+            } else {
+                abismo.applyEffect(jogadorAtual, this);
+                mensagem = "O jogador caiu no abismo " + abismo.getName() + " e sofreu seu efeito.";
+
+                int novaPosicao = jogadorAtual.getPosicao();
+                if (novaPosicao != posicaoAtual) {
+                    BoardElement ferramentaNovaPosicao = getFerramentaNaPosicao(novaPosicao);
+                    if (ferramentaNovaPosicao != null && ferramentaNovaPosicao.isTool()) {
+                        if (!jogadorAtual.possuiFerramenta(ferramentaNovaPosicao.getId())) {
+                            jogadorAtual.adicionarFerramenta((Tool) ferramentaNovaPosicao);
                         }
                     }
-                } else {
-                    Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
-                    if (ferramentaProtetora != null) {
-                        jogadorAtual.removerFerramenta(ferramentaProtetora);
-                        mensagem = "O jogador usou a ferramenta " + ferramentaProtetora.getName() + " para evitar o abismo " + abismo.getName() + ".";
-                    } else {
-                        mensagem = "O jogador caiu no abismo " + abismo.getName() + " e sofreu seu efeito.";
-                    }
-                }
-            } else {
-                Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
-                if (ferramentaProtetora != null) {
-                    jogadorAtual.removerFerramenta(ferramentaProtetora);
-                    mensagem = "O jogador usou a ferramenta " + ferramentaProtetora.getName() + " para evitar o abismo " + abismo.getName() + ".";
-                } else {
-                    abismo.applyEffect(jogadorAtual, this);
-                    mensagem = "O jogador caiu no abismo " + abismo.getName() + " e sofreu seu efeito.";
                 }
             }
         }
@@ -745,7 +743,7 @@ public class GameManager {
             if (indiceJogadorAtual >= jogadores.size()) {
                 indiceJogadorAtual = 0;
             }
-        } while (!jogadores.get(indiceJogadorAtual).isAlive());
+        } while (!jogadores.get(indiceJogadorAtual).isAlive() || jogadores.get(indiceJogadorAtual).isPreso());
     }
 
     Programmer encontrarJogadorPorId(int id) {
