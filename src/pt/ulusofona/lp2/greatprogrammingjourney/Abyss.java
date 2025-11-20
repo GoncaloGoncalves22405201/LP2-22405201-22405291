@@ -19,9 +19,4 @@ public abstract class Abyss extends BoardElement {
     public boolean isTool() {
         return false;
     }
-
-    @Override
-    public String toString() {
-        return "A:" + getId() + " @ " + getPosition();
-    }
 }
