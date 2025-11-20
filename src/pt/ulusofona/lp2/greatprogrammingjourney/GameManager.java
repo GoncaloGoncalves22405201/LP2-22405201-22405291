@@ -424,33 +424,21 @@ public class GameManager {
 
         ArrayList<Programmer> jogadoresNaPosicao = getJogadoresNaPosicao(posicaoAtual);
 
-        BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
-        if (ferramenta != null && ferramenta.isTool()) {
-            boolean jaTemFerramenta = false;
-            for (Programmer p : jogadoresNaPosicao) {
-                if (p.getId() == jogadorAtual.getId()) {
-                    if (p.possuiFerramenta(ferramenta.getId())) {
-                        jaTemFerramenta = true;
-                    }
-                }
-            }
-
-            for (Programmer p : jogadoresNaPosicao) {
-                if (!p.possuiFerramenta(ferramenta.getId())) {
-                    p.adicionarFerramenta((Tool) ferramenta);
-                }
-            }
-
-            if (jogadorAtual.getId() == jogadorAtual.getId()) {
-                mensagem = "Você recolheu a ferramenta " + ferramenta.getName() + ".";
-            }
-        }
-
         for (Programmer jogadorPreso : jogadores) {
             if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
                 jogadorPreso.setPreso(false);
                 jogadorPreso.setEstado("Em Jogo");
             }
+        }
+
+        BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
+        if (ferramenta != null && ferramenta.isTool()) {
+            for (Programmer p : jogadoresNaPosicao) {
+                if (!p.possuiFerramenta(ferramenta.getId())) {
+                    p.adicionarFerramenta((Tool) ferramenta);
+                }
+            }
+            mensagem = "Você recolheu a ferramenta " + ferramenta.getName() + ".";
         }
 
         BoardElement abismo = getAbismoNaPosicao(posicaoAtual);
