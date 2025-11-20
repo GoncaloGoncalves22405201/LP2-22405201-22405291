@@ -18,6 +18,6 @@ public class IDETool extends Tool {
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 0;
+        return abyssId == 0 || abyssId == 8;
     }
 }
