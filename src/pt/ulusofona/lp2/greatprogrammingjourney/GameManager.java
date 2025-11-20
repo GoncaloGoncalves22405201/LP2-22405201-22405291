@@ -233,15 +233,7 @@ public class GameManager {
         info[0] = String.valueOf(prog.getId());
         info[1] = prog.getNome();
 
-        String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
-        Arrays.sort(linguagensArray);
-        String linguagensOrdenadas = "";
-        for (int i = 0; i < linguagensArray.length; i++) {
-            linguagensOrdenadas += linguagensArray[i];
-            if (i < linguagensArray.length - 1) {
-                linguagensOrdenadas += ";";
-            }
-        }
+        String linguagensOrdenadas = prog.getLinguagensFavoritas();
         info[2] = linguagensOrdenadas;
         info[3] = prog.getCor();
         info[4] = String.valueOf(prog.getPosicao());
@@ -261,15 +253,7 @@ public class GameManager {
             return null;
         }
 
-        String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
-        Arrays.sort(linguagensArray);
-        String linguagensFormatadas = "";
-        for (int i = 0; i < linguagensArray.length; i++) {
-            linguagensFormatadas += linguagensArray[i];
-            if (i < linguagensArray.length - 1) {
-                linguagensFormatadas += "; ";
-            }
-        }
+        String linguagensFormatadas = prog.getLinguagensFavoritas().replace(";", "; ");
 
         return prog.getId() + " | " + prog.getNome() + " | " +
                 prog.getPosicao() + " | " + prog.getFerramentasAsString() + " | " +
@@ -378,21 +362,19 @@ public class GameManager {
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
-        boolean somenteAssembly = true;
+        boolean temC = false;
+        boolean temOutras = false;
 
-        if (linguagens.length == 0) {
-            somenteAssembly = false;
-        } else {
-            for (String lang : linguagens) {
-                String langTrimmed = lang.trim();
-                if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
-                    somenteAssembly = false;
-                    break;
-                }
+        for (String lang : linguagens) {
+            String langTrimmed = lang.trim();
+            if (langTrimmed.equalsIgnoreCase("C")) {
+                temC = true;
+            } else if (!langTrimmed.isEmpty()) {
+                temOutras = true;
             }
         }
 
-        if (somenteAssembly && nrSpaces > 2) {
+        if (temC && !temOutras && nrSpaces > 3) {
             return false;
         }
 
@@ -431,10 +413,10 @@ public class GameManager {
                 if (!p.possuiFerramenta(ferramenta.getId())) {
                     p.adicionarFerramenta((Tool) ferramenta);
                     if (p.getId() == jogadorAtual.getId()) {
-                        mensagem = "Jogador agarrou " + ferramenta.getName();
+                        mensagem = "Você recolheu a ferramenta " + ferramenta.getName() + ".";
                     }
                 } else if (p.getId() == jogadorAtual.getId()) {
-                    mensagem = "Jogador agarrou " + ferramenta.getName();
+                    mensagem = "Você recolheu a ferramenta " + ferramenta.getName() + ".";
                 }
             }
         }
@@ -456,18 +438,12 @@ public class GameManager {
                         if (ferramentaProtetora != null) {
                             p.removerFerramenta(ferramentaProtetora);
                             if (p.getId() == jogadorAtual.getId()) {
-                                mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
+                                mensagem = "O jogador usou a ferramenta " + ferramentaProtetora.getName() + " para evitar o abismo " + abismo.getName() + ".";
                             }
                         } else {
-                            int posicaoAntes = p.getPosicao();
                             abismo.applyEffect(p, this);
                             if (p.getId() == jogadorAtual.getId()) {
-                                int casasRecuadas = posicaoAntes - p.getPosicao();
-                                if (casasRecuadas > 0) {
-                                    mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
-                                } else {
-                                    mensagem = "Jogador caiu em " + abismo.getName();
-                                }
+                                mensagem = "O jogador caiu no abismo " + abismo.getName() + " e sofreu seu efeito.";
                             }
                         }
                     }
@@ -475,32 +451,19 @@ public class GameManager {
                     Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
                     if (ferramentaProtetora != null) {
                         jogadorAtual.removerFerramenta(ferramentaProtetora);
-                        mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
+                        mensagem = "O jogador usou a ferramenta " + ferramentaProtetora.getName() + " para evitar o abismo " + abismo.getName() + ".";
                     } else {
-                        mensagem = "Jogador caiu em " + abismo.getName();
+                        mensagem = "O jogador caiu no abismo " + abismo.getName() + " e sofreu seu efeito.";
                     }
                 }
             } else {
                 Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
                 if (ferramentaProtetora != null) {
                     jogadorAtual.removerFerramenta(ferramentaProtetora);
-                    mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
+                    mensagem = "O jogador usou a ferramenta " + ferramentaProtetora.getName() + " para evitar o abismo " + abismo.getName() + ".";
                 } else {
-                    int posicaoAntes = jogadorAtual.getPosicao();
                     abismo.applyEffect(jogadorAtual, this);
-
-                    if (jogadorAtual.getEstado().equals("Derrotado")) {
-                        mensagem = "Jogador caiu em " + abismo.getName() + " e foi eliminado";
-                    } else if (jogadorAtual.getEstado().equals("Preso")) {
-                        mensagem = "Jogador caiu em " + abismo.getName() + " e ficou preso";
-                    } else {
-                        int casasRecuadas = posicaoAntes - jogadorAtual.getPosicao();
-                        if (casasRecuadas > 0) {
-                            mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
-                        } else {
-                            mensagem = "Jogador caiu em " + abismo.getName();
-                        }
-                    }
+                    mensagem = "O jogador caiu no abismo " + abismo.getName() + " e sofreu seu efeito.";
                 }
             }
         }
@@ -510,6 +473,7 @@ public class GameManager {
 
         return mensagem;
     }
+
     public boolean gameIsOver() {
         if (jogadores == null || jogadores.isEmpty()) {
             return false;
