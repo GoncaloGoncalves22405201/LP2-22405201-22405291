@@ -6,12 +6,19 @@ public abstract class Tool extends BoardElement {
         super(id, position);
     }
 
+    public String getType() {
+        return "T:" + id;
+    }
+
     public abstract boolean protectsAgainst(int abyssId);
 
     @Override
     public void applyEffect(Programmer programmer, GameManager gameManager) {
     }
-
+    @Override
+    public String toString() {
+        return "T " + getId() + " @ " + getPosition();
+    }
     @Override
     public boolean isAbyss() {
         return false;
@@ -20,14 +27,5 @@ public abstract class Tool extends BoardElement {
     @Override
     public boolean isTool() {
         return true;
-    }
-
-    public String getType() {
-        return "T:" + id;
-    }
-
-    @Override
-    public String toString() {
-        return "T " + getId() + " @ " + getPosition();
     }
 }

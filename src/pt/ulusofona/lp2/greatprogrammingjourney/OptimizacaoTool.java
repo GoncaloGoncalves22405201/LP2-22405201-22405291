@@ -18,6 +18,6 @@ public class OptimizacaoTool extends Tool {
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 1 || abyssId == 2;
+        return abyssId == 1;
     }
 }
