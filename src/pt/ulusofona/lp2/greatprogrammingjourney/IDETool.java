@@ -1,4 +1,3 @@
-
 package pt.ulusofona.lp2.greatprogrammingjourney;
 
 public class IDETool extends Tool {
@@ -19,6 +18,6 @@ public class IDETool extends Tool {
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 0;
+        return abyssId == 2;
     }
 }
