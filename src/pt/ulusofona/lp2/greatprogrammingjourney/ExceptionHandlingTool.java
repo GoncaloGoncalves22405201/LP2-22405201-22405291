@@ -18,6 +18,6 @@ public class ExceptionHandlingTool extends Tool {
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 4;
+        return abyssId == 2;
     }
 }
