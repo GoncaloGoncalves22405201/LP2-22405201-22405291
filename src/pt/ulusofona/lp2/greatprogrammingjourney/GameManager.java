@@ -425,15 +425,18 @@ public class GameManager {
 
         BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
         if (ferramenta != null && ferramenta.isTool()) {
+            boolean alguemApanhou = false;
             for (Programmer p : jogadoresNaPosicao) {
                 if (!p.possuiFerramenta(ferramenta.getId())) {
                     p.adicionarFerramenta((Tool) ferramenta);
+                    alguemApanhou = true;
                 }
             }
-            if (jogadoresNaPosicao.size() > 0 && !jogadorAtual.possuiFerramenta(ferramenta.getId())) {
-                mensagem = "Jogador agarrou " + ferramenta.getName();
-            } else if (jogadorAtual.possuiFerramenta(ferramenta.getId())) {
-                mensagem = "Jogador agarrou " + ferramenta.getName();
+            if (alguemApanhou) {
+                ferramenta.setPosition(-1);
+                if (jogadorAtual.possuiFerramenta(ferramenta.getId())) {
+                    mensagem = "Jogador agarrou " + ferramenta.getName();
+                }
             }
         }
 

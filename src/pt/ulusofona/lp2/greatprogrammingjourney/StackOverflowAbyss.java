@@ -13,7 +13,7 @@ public class StackOverflowAbyss extends Abyss {
 
     @Override
     public String getImageName() {
-        return "stack-overflow.png";
+        return "blank.png";
     }
 
     @Override
@@ -28,7 +28,7 @@ public class StackOverflowAbyss extends Abyss {
             novaPosicao = 1;
         }
         programmer.setPosicao(novaPosicao);
-        
+
         programmer.getFerramentas().clear();
     }
 }
