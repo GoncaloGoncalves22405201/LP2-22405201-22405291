@@ -342,7 +342,11 @@ public class GameManager {
         BoardElement elemento = getElementoNaPosicao(position);
         if (elemento != null) {
             resultado[1] = elemento.getName();
-            resultado[2] = elemento.getType();
+            if (elemento.isAbyss()) {
+                resultado[2] = "A:" + elemento.getId();
+            } else if (elemento.isTool()) {
+                resultado[2] = "T:" + elemento.getId();
+            }
         }
 
         return resultado;
