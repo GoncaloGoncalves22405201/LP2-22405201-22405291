@@ -105,10 +105,10 @@ public class GameManager {
                     if (tipo != 0 && tipo != 1) {
                         return false;
                     }
-                    if (tipo == 0 && (id < 0 || id > 10)) {
+                    if (tipo == 0 && (id < 0 || id > 9)) {
                         return false;
                     }
-                    if (tipo == 1 && (id < 0 || id > 6)) {
+                    if (tipo == 1 && (id < 0 || id > 5)) {
                         return false;
                     }
                     if (posicao < 1 || posicao > worldSize) {
@@ -291,7 +291,7 @@ public class GameManager {
                 if (!primeiro) {
                     resultado += " | ";
                 }
-                resultado += p.getId();
+                resultado += p.getNome() + " : " + p.getFerramentasAsString();
                 primeiro = false;
             }
         }
@@ -379,12 +379,22 @@ public class GameManager {
             return false;
         }
 
+        if (jogadorAtual.getPosicao() >= worldSize) {
+            return false;
+        }
+
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
         boolean somenteAssembly = true;
+        boolean primeiraLinguagemC = false;
 
         if (linguagens.length == 0) {
             somenteAssembly = false;
         } else {
+            String primeiraLinguagem = linguagens[0].trim();
+            if (primeiraLinguagem.equalsIgnoreCase("C")) {
+                primeiraLinguagemC = true;
+            }
+
             for (String lang : linguagens) {
                 String langTrimmed = lang.trim();
                 if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
@@ -395,6 +405,10 @@ public class GameManager {
         }
 
         if (somenteAssembly && nrSpaces > 2) {
+            return false;
+        }
+
+        if (primeiraLinguagemC && nrSpaces > 3) {
             return false;
         }
 
@@ -581,6 +595,15 @@ public class GameManager {
         for (Programmer p : jogadores) {
             if (!p.isAlive()) {
                 resultados.add(p.getNome() + " (turno " + p.getTurnoEliminacao() + ")");
+            }
+        }
+
+        resultados.add("");
+        resultados.add("RESTANTES");
+
+        for (Programmer p : jogadores) {
+            if (p.isAlive() && (vencedor == null || p.getId() != vencedor.getId())) {
+                resultados.add(p.getNome());
             }
         }
 
