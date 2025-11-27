@@ -179,7 +179,6 @@ public class GameManager {
                 case 7: return new BlueScreenOfDeathAbyss(posicao);
                 case 8: return new InfiniteLoopAbyss(posicao);
                 case 9: return new SegmentationFaultAbyss(posicao);
-                case 10: return new StackOverflowAbyss(posicao);
             }
         } else if (tipo == 1) {
             switch (id) {
@@ -240,10 +239,9 @@ public class GameManager {
         for (int i = 0; i < linguagensArray.length; i++) {
             linguagensOrdenadas += linguagensArray[i];
             if (i < linguagensArray.length - 1) {
-                linguagensOrdenadas += "; ";
+                linguagensOrdenadas += ";";
             }
         }
-
         info[2] = linguagensOrdenadas;
         info[3] = prog.getCor();
         info[4] = String.valueOf(prog.getPosicao());
@@ -365,36 +363,26 @@ public class GameManager {
             return false;
         }
 
-        if (nrSpaces < 1) {
+        if (nrSpaces < 1 || nrSpaces > 6) {
+            return false;
+        }
+
+        if (gameIsOver()) {
             return false;
         }
 
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
 
-        if (!jogadorAtual.isAlive()) {
-            return false;
-        }
-
         if (jogadorAtual.isPreso()) {
-            return false;
-        }
-
-        if (jogadorAtual.getPosicao() >= worldSize) {
             return false;
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
         boolean somenteAssembly = true;
-        boolean primeiraLinguagemC = false;
 
         if (linguagens.length == 0) {
             somenteAssembly = false;
         } else {
-            String primeiraLinguagem = linguagens[0].trim();
-            if (primeiraLinguagem.equalsIgnoreCase("C")) {
-                primeiraLinguagemC = true;
-            }
-
             for (String lang : linguagens) {
                 String langTrimmed = lang.trim();
                 if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
@@ -405,10 +393,6 @@ public class GameManager {
         }
 
         if (somenteAssembly && nrSpaces > 2) {
-            return false;
-        }
-
-        if (primeiraLinguagemC && nrSpaces > 3) {
             return false;
         }
 
@@ -443,16 +427,13 @@ public class GameManager {
 
         BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
         if (ferramenta != null && ferramenta.isTool()) {
-            boolean alguemApanhou = false;
             for (Programmer p : jogadoresNaPosicao) {
                 if (!p.possuiFerramenta(ferramenta.getId())) {
                     p.adicionarFerramenta((Tool) ferramenta);
-                    alguemApanhou = true;
-                }
-            }
-            if (alguemApanhou) {
-                ferramenta.setPosition(-1);
-                if (jogadorAtual.possuiFerramenta(ferramenta.getId())) {
+                    if (p.getId() == jogadorAtual.getId()) {
+                        mensagem = "Jogador agarrou " + ferramenta.getName();
+                    }
+                } else if (p.getId() == jogadorAtual.getId()) {
                     mensagem = "Jogador agarrou " + ferramenta.getName();
                 }
             }
@@ -576,42 +557,53 @@ public class GameManager {
             }
         }
 
-        if (vencedor == null) {
-            for (Programmer p : jogadores) {
-                if (p.isAlive()) {
-                    vencedor = p;
-                    break;
-                }
-            }
-        }
-
         if (vencedor != null) {
             resultados.add(vencedor.getNome());
-        }
-
-        resultados.add("");
-        resultados.add("DERROTADOS");
-
-        for (Programmer p : jogadores) {
-            if (!p.isAlive()) {
-                resultados.add(p.getNome() + " (turno " + p.getTurnoEliminacao() + ")");
+        } else {
+            for (Programmer p : jogadores) {
+                if (p.isAlive()) {
+                    resultados.add(p.getNome());
+                    break;
+                }
             }
         }
 
         resultados.add("");
         resultados.add("RESTANTES");
 
+        ArrayList<Programmer> restantes = new ArrayList<>();
         for (Programmer p : jogadores) {
-            if (p.isAlive() && (vencedor == null || p.getId() != vencedor.getId())) {
-                resultados.add(p.getNome());
+            if (vencedor == null || p.getId() != vencedor.getId()) {
+                restantes.add(p);
             }
+        }
+
+        restantes.sort((p1, p2) -> {
+            if (p1.isAlive() && !p2.isAlive()) {
+                return -1;
+            }
+            if (!p1.isAlive() && p2.isAlive()) {
+                return 1;
+            }
+            if (!p1.isAlive() && !p2.isAlive()) {
+                int comp = Integer.compare(p1.getTurnoEliminacao(), p2.getTurnoEliminacao());
+                if (comp != 0) return comp;
+            }
+            if (p2.getPosicao() != p1.getPosicao()) {
+                return Integer.compare(p2.getPosicao(), p1.getPosicao());
+            }
+            return p1.getNome().compareTo(p2.getNome());
+        });
+
+        for (Programmer p : restantes) {
+            resultados.add(p.getNome() + " " + p.getPosicao());
         }
 
         return resultados;
     }
 
     public void loadGame(File file) throws InvalidFileException, FileNotFoundException {
-        if (file == null || !file.exists()) {
+        if (!file.exists()) {
             throw new FileNotFoundException("Ficheiro não encontrado");
         }
 
@@ -619,7 +611,7 @@ public class GameManager {
             String linha;
 
             linha = br.readLine();
-            if (linha == null) throw new InvalidFileException("Formato inválido");
+            if (linha == null) throw new InvalidFileException("Ficheiro vazio");
             this.worldSize = Integer.parseInt(linha.trim());
 
             linha = br.readLine();
@@ -780,9 +772,7 @@ public class GameManager {
     }
 
     public HashMap<String, String> customizeBoard() {
-        HashMap<String, String> config = new HashMap<>();
-        config.put("hasNewAbyss", "true");
-        return config;
+        return new HashMap<>();
     }
 
     void avancarProximoJogador() {
