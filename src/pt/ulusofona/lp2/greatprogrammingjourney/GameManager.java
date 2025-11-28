@@ -187,7 +187,7 @@ public class GameManager {
                 case 2: return new UnitTestsTool(posicao);
                 case 3: return new ExceptionHandlingTool(posicao);
                 case 4: return new OptimizacaoTool(posicao);
-                case 5: return new IDETool(posicao);
+                case 5: return new AjudaDoProfessorTool(posicao);
             }
         }
         return null;
@@ -378,12 +378,25 @@ public class GameManager {
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
+        if (linguagens.length > 0) {
+            String primeiraLinguagem = linguagens[0].trim();
+
+            if (primeiraLinguagem.equalsIgnoreCase("Assembly") && nrSpaces > 2) {
+                return false;
+            }
+
+            if (primeiraLinguagem.equalsIgnoreCase("C") && nrSpaces > 3) {
+                return false;
+            }
+        }
+
+        String[] linguagensCheck = jogadorAtual.getLinguagensFavoritas().split(";");
         boolean somenteAssembly = true;
 
-        if (linguagens.length == 0) {
+        if (linguagensCheck.length == 0) {
             somenteAssembly = false;
         } else {
-            for (String lang : linguagens) {
+            for (String lang : linguagensCheck) {
                 String langTrimmed = lang.trim();
                 if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
                     somenteAssembly = false;
@@ -437,6 +450,7 @@ public class GameManager {
                     mensagem = "Jogador agarrou " + ferramenta.getName();
                 }
             }
+            elementos.remove(ferramenta);
         }
 
         for (Programmer jogadorPreso : jogadores) {
@@ -504,9 +518,6 @@ public class GameManager {
                 }
             }
         }
-
-        contadorTurnos++;
-        avancarProximoJogador();
 
         return mensagem;
     }
@@ -854,8 +865,8 @@ public class GameManager {
             case "Programação Funcional": return 1;
             case "Testes unitários": return 2;
             case "Tratamento de Excepções": return 3;
-            case "Optimização": return 4;
-            case "IDE": return 5;
+            case "IDE": return 4;
+            case "Ajuda Do Professor": return 5;
             default: return -1;
         }
     }

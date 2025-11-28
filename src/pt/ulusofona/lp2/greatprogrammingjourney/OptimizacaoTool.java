@@ -8,7 +8,7 @@ public class OptimizacaoTool extends Tool {
 
     @Override
     public String getName() {
-        return "Optimização";
+        return "IDE";
     }
 
     @Override
@@ -18,6 +18,6 @@ public class OptimizacaoTool extends Tool {
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 1;
+        return abyssId == 0;
     }
 }
