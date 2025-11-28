@@ -374,6 +374,7 @@ public class GameManager {
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
 
         if (jogadorAtual.isPreso()) {
+            avancarProximoJogador();
             return false;
         }
 
@@ -382,10 +383,12 @@ public class GameManager {
             String primeiraLinguagem = linguagens[0].trim();
 
             if (primeiraLinguagem.equalsIgnoreCase("Assembly") && nrSpaces > 2) {
+                avancarProximoJogador();
                 return false;
             }
 
             if (primeiraLinguagem.equalsIgnoreCase("C") && nrSpaces > 3) {
+                avancarProximoJogador();
                 return false;
             }
         }
@@ -406,6 +409,7 @@ public class GameManager {
         }
 
         if (somenteAssembly && nrSpaces > 2) {
+            avancarProximoJogador();
             return false;
         }
 
@@ -450,7 +454,6 @@ public class GameManager {
                     mensagem = "Jogador agarrou " + ferramenta.getName();
                 }
             }
-            elementos.remove(ferramenta);
         }
 
         for (Programmer jogadorPreso : jogadores) {
@@ -518,6 +521,8 @@ public class GameManager {
                 }
             }
         }
+
+        avancarProximoJogador();
 
         return mensagem;
     }
