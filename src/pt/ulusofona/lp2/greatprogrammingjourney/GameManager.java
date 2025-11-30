@@ -393,26 +393,6 @@ public class GameManager {
             }
         }
 
-        String[] linguagensCheck = jogadorAtual.getLinguagensFavoritas().split(";");
-        boolean somenteAssembly = true;
-
-        if (linguagensCheck.length == 0) {
-            somenteAssembly = false;
-        } else {
-            for (String lang : linguagensCheck) {
-                String langTrimmed = lang.trim();
-                if (!langTrimmed.isEmpty() && !langTrimmed.equalsIgnoreCase("Assembly")) {
-                    somenteAssembly = false;
-                    break;
-                }
-            }
-        }
-
-        if (somenteAssembly && nrSpaces > 2) {
-            avancarProximoJogador();
-            return false;
-        }
-
         lastDiceValue = nrSpaces;
 
         int novaPosicao = jogadorAtual.getPosicao() + nrSpaces;
@@ -485,25 +465,6 @@ public class GameManager {
                                 } else {
                                     mensagem = "Jogador caiu em " + abismo.getName();
                                 }
-                            }
-                        }
-                    }
-                } else {
-                    Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
-                    if (ferramentaProtetora != null) {
-                        jogadorAtual.removerFerramenta(ferramentaProtetora);
-                        mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
-                    } else {
-                        int posicaoAntes = jogadorAtual.getPosicao();
-                        abismo.applyEffect(jogadorAtual, this);
-                        if (jogadorAtual.getEstado().equals("Preso")) {
-                            mensagem = "Jogador caiu em " + abismo.getName() + " e ficou preso";
-                        } else {
-                            int casasRecuadas = posicaoAntes - jogadorAtual.getPosicao();
-                            if (casasRecuadas > 0) {
-                                mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
-                            } else {
-                                mensagem = "Jogador caiu em " + abismo.getName();
                             }
                         }
                     }
