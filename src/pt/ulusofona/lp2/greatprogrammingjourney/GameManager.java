@@ -494,7 +494,18 @@ public class GameManager {
                         jogadorAtual.removerFerramenta(ferramentaProtetora);
                         mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
                     } else {
-                        mensagem = "Jogador caiu em " + abismo.getName();
+                        int posicaoAntes = jogadorAtual.getPosicao();
+                        abismo.applyEffect(jogadorAtual, this);
+                        if (jogadorAtual.getEstado().equals("Preso")) {
+                            mensagem = "Jogador caiu em " + abismo.getName() + " e ficou preso";
+                        } else {
+                            int casasRecuadas = posicaoAntes - jogadorAtual.getPosicao();
+                            if (casasRecuadas > 0) {
+                                mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
+                            } else {
+                                mensagem = "Jogador caiu em " + abismo.getName();
+                            }
+                        }
                     }
                 }
             } else {
@@ -522,6 +533,7 @@ public class GameManager {
             }
         }
 
+        contadorTurnos++;
         avancarProximoJogador();
 
         return mensagem;
