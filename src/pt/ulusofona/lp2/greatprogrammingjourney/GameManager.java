@@ -468,6 +468,8 @@ public class GameManager {
                             }
                         }
                     }
+                } else {
+                    mensagem = "Jogador caiu em " + abismo.getName();
                 }
             } else {
                 Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
