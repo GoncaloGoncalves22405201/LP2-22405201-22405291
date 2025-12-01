@@ -374,9 +374,7 @@ public class GameManager {
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
 
         if (jogadorAtual.isPreso()) {
-            jogadorAtual.setPreso(false);
-            jogadorAtual.setEstado("Em Jogo");
-            return true;
+            return false;
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
@@ -421,8 +419,28 @@ public class GameManager {
 
         ArrayList<Programmer> jogadoresNaPosicao = getJogadoresNaPosicao(posicaoAtual);
 
-        BoardElement abismo = getAbismoNaPosicao(posicaoAtual);
+        BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
+        if (ferramenta != null && ferramenta.isTool()) {
+            for (Programmer p : jogadoresNaPosicao) {
+                if (!p.possuiFerramenta(ferramenta.getId())) {
+                    p.adicionarFerramenta((Tool) ferramenta);
+                    if (p.getId() == jogadorAtual.getId()) {
+                        mensagem = "Jogador agarrou " + ferramenta.getName();
+                    }
+                } else if (p.getId() == jogadorAtual.getId()) {
+                    mensagem = "Jogador agarrou " + ferramenta.getName();
+                }
+            }
+        }
 
+        for (Programmer jogadorPreso : jogadores) {
+            if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
+                jogadorPreso.setPreso(false);
+                jogadorPreso.setEstado("Em Jogo");
+            }
+        }
+
+        BoardElement abismo = getAbismoNaPosicao(posicaoAtual);
         if (abismo != null && abismo.isAbyss()) {
             if (abismo.getId() == 9) {
                 int numJogadores = contarJogadoresNaPosicao(posicaoAtual);
@@ -472,31 +490,6 @@ public class GameManager {
                         }
                     }
                 }
-            }
-        }
-
-        BoardElement ferramenta = getFerramentaNaPosicao(posicaoAtual);
-        if (ferramenta != null && ferramenta.isTool()) {
-            for (Programmer p : jogadoresNaPosicao) {
-                if (!p.possuiFerramenta(ferramenta.getId())) {
-                    p.adicionarFerramenta((Tool) ferramenta);
-                    if (p.getId() == jogadorAtual.getId()) {
-                        if (mensagem == null) {
-                            mensagem = "Jogador agarrou " + ferramenta.getName();
-                        }
-                    }
-                } else if (p.getId() == jogadorAtual.getId()) {
-                    if (mensagem == null) {
-                        mensagem = "Jogador agarrou " + ferramenta.getName();
-                    }
-                }
-            }
-        }
-
-        for (Programmer jogadorPreso : jogadores) {
-            if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
-                jogadorPreso.setPreso(false);
-                jogadorPreso.setEstado("Em Jogo");
             }
         }
 
