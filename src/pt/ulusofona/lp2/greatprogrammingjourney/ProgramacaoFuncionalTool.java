@@ -18,6 +18,6 @@ public class ProgramacaoFuncionalTool extends Tool {
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 1;
+        return abyssId == 6;
     }
 }
