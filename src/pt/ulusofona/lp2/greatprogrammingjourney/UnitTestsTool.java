@@ -18,6 +18,6 @@ public class UnitTestsTool extends Tool {
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 1 || abyssId == 4 || abyssId == 8;
+        return abyssId == 1 || abyssId == 4;
     }
 }
