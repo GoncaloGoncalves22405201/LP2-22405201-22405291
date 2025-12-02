@@ -27,6 +27,21 @@ public class GameManager {
     }
 
     public boolean createInitialBoard(String[][] playerInfo, int worldSize, String[][] abyssesAndTools) {
+        if (!validarParametrosIniciais(playerInfo, worldSize)) {
+            return false;
+        }
+
+        if (!validarAbyssesAndTools(abyssesAndTools, worldSize)) {
+            return false;
+        }
+
+        inicializarJogo(playerInfo, worldSize);
+        criarElementos(abyssesAndTools);
+
+        return true;
+    }
+
+    private boolean validarParametrosIniciais(String[][] playerInfo, int worldSize) {
         if (playerInfo == null || playerInfo.length == 0) {
             return false;
         }
@@ -42,8 +57,8 @@ public class GameManager {
         }
 
         for (String[] jogador : playerInfo) {
-            if (jogador[0] == null || jogador[1] == null ||
-                    jogador[2] == null || jogador[3] == null) {
+            if (jogador[0] == null || jogador[1] == null
+                    || jogador[2] == null || jogador[3] == null) {
                 return false;
             }
         }
@@ -92,6 +107,10 @@ public class GameManager {
             return false;
         }
 
+        return true;
+    }
+
+    private boolean validarAbyssesAndTools(String[][] abyssesAndTools, int worldSize) {
         if (abyssesAndTools != null) {
             for (String[] elemento : abyssesAndTools) {
                 if (elemento == null || elemento.length != 3) {
@@ -119,7 +138,10 @@ public class GameManager {
                 }
             }
         }
+        return true;
+    }
 
+    private void inicializarJogo(String[][] playerInfo, int worldSize) {
         this.worldSize = worldSize;
         this.contadorTurnos = 1;
         this.indiceJogadorAtual = 0;
@@ -141,7 +163,7 @@ public class GameManager {
                         p.setPosicao(posicao);
                     }
                 } catch (NumberFormatException e) {
-                    return false;
+                    return;
                 }
             }
 
@@ -149,7 +171,9 @@ public class GameManager {
         }
 
         jogadores.sort((p1, p2) -> Integer.compare(p1.getId(), p2.getId()));
+    }
 
+    private void criarElementos(String[][] abyssesAndTools) {
         if (abyssesAndTools != null) {
             for (String[] elemento : abyssesAndTools) {
                 int tipo = Integer.parseInt(elemento[0].trim());
@@ -162,32 +186,50 @@ public class GameManager {
                 }
             }
         }
-
-        return true;
     }
 
     BoardElement criarElemento(int tipo, int id, int posicao) {
         if (tipo == 0) {
             switch (id) {
-                case 0: return new UnknownAbyss(posicao);
-                case 1: return new LogicalErrorAbyss(posicao);
-                case 2: return new ExceptionAbyss(posicao);
-                case 3: return new FileNotFoundExceptionAbyss(posicao);
-                case 4: return new CrashAbyss(posicao);
-                case 5: return new DuplicatedCodeAbyss(posicao);
-                case 6: return new SecondaryEffectsAbyss(posicao);
-                case 7: return new BlueScreenOfDeathAbyss(posicao);
-                case 8: return new InfiniteLoopAbyss(posicao);
-                case 9: return new SegmentationFaultAbyss(posicao);
+                case 0:
+                    return new UnknownAbyss(posicao);
+                case 1:
+                    return new LogicalErrorAbyss(posicao);
+                case 2:
+                    return new ExceptionAbyss(posicao);
+                case 3:
+                    return new FileNotFoundExceptionAbyss(posicao);
+                case 4:
+                    return new CrashAbyss(posicao);
+                case 5:
+                    return new DuplicatedCodeAbyss(posicao);
+                case 6:
+                    return new SecondaryEffectsAbyss(posicao);
+                case 7:
+                    return new BlueScreenOfDeathAbyss(posicao);
+                case 8:
+                    return new InfiniteLoopAbyss(posicao);
+                case 9:
+                    return new SegmentationFaultAbyss(posicao);
+                default:
+                    return null;
             }
         } else if (tipo == 1) {
             switch (id) {
-                case 0: return new HerancaTool(posicao);
-                case 1: return new ProgramacaoFuncionalTool(posicao);
-                case 2: return new UnitTestsTool(posicao);
-                case 3: return new ExceptionHandlingTool(posicao);
-                case 4: return new OptimizacaoTool(posicao);
-                case 5: return new AjudaDoProfessorTool(posicao);
+                case 0:
+                    return new HerancaTool(posicao);
+                case 1:
+                    return new ProgramacaoFuncionalTool(posicao);
+                case 2:
+                    return new UnitTestsTool(posicao);
+                case 3:
+                    return new ExceptionHandlingTool(posicao);
+                case 4:
+                    return new OptimizacaoTool(posicao);
+                case 5:
+                    return new AjudaDoProfessorTool(posicao);
+                default:
+                    return null;
             }
         }
         return null;
@@ -271,9 +313,9 @@ public class GameManager {
             }
         }
 
-        return prog.getId() + " | " + prog.getNome() + " | " +
-                prog.getPosicao() + " | " + prog.getFerramentasAsString() + " | " +
-                linguagensFormatadas + " | " + prog.getEstado();
+        return prog.getId() + " | " + prog.getNome() + " | "
+                + prog.getPosicao() + " | " + prog.getFerramentasAsString() + " | "
+                + linguagensFormatadas + " | " + prog.getEstado();
     }
 
     public String getProgrammersInfo() {
@@ -434,7 +476,8 @@ public class GameManager {
         }
 
         for (Programmer jogadorPreso : jogadores) {
-            if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
+            if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual
+                    && jogadorPreso.getId() != jogadorAtual.getId()) {
                 jogadorPreso.setPreso(false);
                 jogadorPreso.setEstado("Em Jogo");
             }
@@ -450,7 +493,8 @@ public class GameManager {
                         if (ferramentaProtetora != null) {
                             p.removerFerramenta(ferramentaProtetora);
                             if (p.getId() == jogadorAtual.getId()) {
-                                mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
+                                mensagem = "Jogador usou " + ferramentaProtetora.getName()
+                                        + " para se proteger de " + abismo.getName();
                             }
                         } else {
                             int posicaoAntes = p.getPosicao();
@@ -458,7 +502,8 @@ public class GameManager {
                             if (p.getId() == jogadorAtual.getId()) {
                                 int casasRecuadas = posicaoAntes - p.getPosicao();
                                 if (casasRecuadas > 0) {
-                                    mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
+                                    mensagem = "Jogador caiu em " + abismo.getName()
+                                            + " e recuou " + casasRecuadas + " casas";
                                 } else {
                                     mensagem = "Jogador caiu em " + abismo.getName();
                                 }
@@ -472,7 +517,8 @@ public class GameManager {
                 Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
                 if (ferramentaProtetora != null) {
                     jogadorAtual.removerFerramenta(ferramentaProtetora);
-                    mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
+                    mensagem = "Jogador usou " + ferramentaProtetora.getName()
+                            + " para se proteger de " + abismo.getName();
                 } else {
                     int posicaoAntes = jogadorAtual.getPosicao();
                     abismo.applyEffect(jogadorAtual, this);
@@ -484,7 +530,8 @@ public class GameManager {
                     } else {
                         int casasRecuadas = posicaoAntes - jogadorAtual.getPosicao();
                         if (casasRecuadas > 0) {
-                            mensagem = "Jogador caiu em " + abismo.getName() + " e recuou " + casasRecuadas + " casas";
+                            mensagem = "Jogador caiu em " + abismo.getName()
+                                    + " e recuou " + casasRecuadas + " casas";
                         } else {
                             mensagem = "Jogador caiu em " + abismo.getName();
                         }
@@ -498,6 +545,7 @@ public class GameManager {
 
         return mensagem;
     }
+
     public boolean gameIsOver() {
         if (jogadores == null || jogadores.isEmpty()) {
             return false;
@@ -575,7 +623,9 @@ public class GameManager {
             }
             if (!p1.isAlive() && !p2.isAlive()) {
                 int comp = Integer.compare(p2.getTurnoEliminacao(), p1.getTurnoEliminacao());
-                if (comp != 0) return comp;
+                if (comp != 0) {
+                    return comp;
+                }
             }
 
             if (p2.getPosicao() != p1.getPosicao()) {
@@ -600,19 +650,27 @@ public class GameManager {
             String linha;
 
             linha = br.readLine();
-            if (linha == null) throw new InvalidFileException("Ficheiro vazio");
+            if (linha == null) {
+                throw new InvalidFileException("Ficheiro vazio");
+            }
             this.worldSize = Integer.parseInt(linha.trim());
 
             linha = br.readLine();
-            if (linha == null) throw new InvalidFileException("Formato inválido");
+            if (linha == null) {
+                throw new InvalidFileException("Formato inválido");
+            }
             this.contadorTurnos = Integer.parseInt(linha.trim());
 
             linha = br.readLine();
-            if (linha == null) throw new InvalidFileException("Formato inválido");
+            if (linha == null) {
+                throw new InvalidFileException("Formato inválido");
+            }
             this.indiceJogadorAtual = Integer.parseInt(linha.trim());
 
             linha = br.readLine();
-            if (linha == null) throw new InvalidFileException("Formato inválido");
+            if (linha == null) {
+                throw new InvalidFileException("Formato inválido");
+            }
             this.lastDiceValue = Integer.parseInt(linha.trim());
 
             this.jogadores = new ArrayList<>();
@@ -620,15 +678,21 @@ public class GameManager {
 
             while ((linha = br.readLine()) != null) {
                 linha = linha.trim();
-                if (linha.isEmpty()) continue;
+                if (linha.isEmpty()) {
+                    continue;
+                }
 
                 String[] partes = linha.split(":");
-                if (partes.length == 0) continue;
+                if (partes.length == 0) {
+                    continue;
+                }
 
                 String tipo = partes[0];
 
                 if (tipo.equals("J")) {
-                    if (partes.length < 9) throw new InvalidFileException("Formato de jogador inválido");
+                    if (partes.length < 9) {
+                        throw new InvalidFileException("Formato de jogador inválido");
+                    }
 
                     int id = Integer.parseInt(partes[1]);
                     String nome = partes[2];
@@ -686,7 +750,9 @@ public class GameManager {
                     jogadores.add(p);
 
                 } else if (tipo.equals("A")) {
-                    if (partes.length < 3) throw new InvalidFileException("Formato de abismo inválido");
+                    if (partes.length < 3) {
+                        throw new InvalidFileException("Formato de abismo inválido");
+                    }
                     int id = Integer.parseInt(partes[1]);
                     int pos = Integer.parseInt(partes[2]);
                     BoardElement abismo = criarElemento(0, id, pos);
@@ -695,7 +761,9 @@ public class GameManager {
                     }
 
                 } else if (tipo.equals("T")) {
-                    if (partes.length < 3) throw new InvalidFileException("Formato de ferramenta inválido");
+                    if (partes.length < 3) {
+                        throw new InvalidFileException("Formato de ferramenta inválido");
+                    }
                     int id = Integer.parseInt(partes[1]);
                     int pos = Integer.parseInt(partes[2]);
                     BoardElement tool = criarElemento(1, id, pos);
@@ -722,9 +790,9 @@ public class GameManager {
             pw.println(lastDiceValue);
 
             for (Programmer p : jogadores) {
-                String linha = "J:" + p.getId() + ":" + p.getNome() + ":" +
-                        p.getLinguagensFavoritas() + ";" + p.getCor() + ":" +
-                        p.getPosicao() + ":" + p.getFerramentasAsString() + ":";
+                String linha = "J:" + p.getId() + ":" + p.getNome() + ":"
+                        + p.getLinguagensFavoritas() + ";" + p.getCor() + ":"
+                        + p.getPosicao() + ":" + p.getFerramentasAsString() + ":";
 
                 String historico = "";
                 ArrayList<Integer> hist = p.getHistoricoPosicoes();
@@ -761,7 +829,9 @@ public class GameManager {
     }
 
     public HashMap<String, String> customizeBoard() {
-        return new HashMap<>();
+        HashMap<String, String> config = new HashMap<>();
+        config.put("hasNewAbyss", "true");
+        return config;
     }
 
     void avancarProximoJogador() {
@@ -839,13 +909,20 @@ public class GameManager {
 
     int getToolIdByName(String nome) {
         switch (nome) {
-            case "Herança": return 0;
-            case "Programação Funcional": return 1;
-            case "Testes unitários": return 2;
-            case "Tratamento de Excepções": return 3;
-            case "IDE": return 4;
-            case "Ajuda Do Professor": return 5;
-            default: return -1;
+            case "Herança":
+                return 0;
+            case "Programação Funcional":
+                return 1;
+            case "Testes unitários":
+                return 2;
+            case "Tratamento de Excepções":
+                return 3;
+            case "IDE":
+                return 4;
+            case "Ajuda Do Professor":
+                return 5;
+            default:
+                return -1;
         }
     }
 }
