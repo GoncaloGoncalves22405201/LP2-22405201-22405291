@@ -770,7 +770,7 @@ public class GameManager {
             if (indiceJogadorAtual >= jogadores.size()) {
                 indiceJogadorAtual = 0;
             }
-        } while (!jogadores.get(indiceJogadorAtual).isAlive());
+        } while (!jogadores.get(indiceJogadorAtual).isAlive() || jogadores.get(indiceJogadorAtual).isPreso());
     }
 
     Programmer encontrarJogadorPorId(int id) {
