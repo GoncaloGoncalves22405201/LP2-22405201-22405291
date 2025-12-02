@@ -433,13 +433,6 @@ public class GameManager {
             }
         }
 
-        for (Programmer jogadorPreso : jogadores) {
-            if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
-                jogadorPreso.setPreso(false);
-                jogadorPreso.setEstado("Em Jogo");
-            }
-        }
-
         BoardElement abismo = getAbismoNaPosicao(posicaoAtual);
         if (abismo != null && abismo.isAbyss()) {
             if (abismo.getId() == 9) {
@@ -470,6 +463,16 @@ public class GameManager {
                 }
             } else {
                 Tool ferramentaProtetora = jogadorAtual.getFerramentaProtetora(abismo.getId());
+
+                if (ferramentaProtetora == null) {
+                    for (Programmer jogadorPreso : jogadores) {
+                        if (jogadorPreso.isPreso() && jogadorPreso.getPosicao() == posicaoAtual && jogadorPreso.getId() != jogadorAtual.getId()) {
+                            jogadorPreso.setPreso(false);
+                            jogadorPreso.setEstado("Em Jogo");
+                        }
+                    }
+                }
+
                 if (ferramentaProtetora != null) {
                     jogadorAtual.removerFerramenta(ferramentaProtetora);
                     mensagem = "Jogador usou " + ferramentaProtetora.getName() + " para se proteger de " + abismo.getName();
