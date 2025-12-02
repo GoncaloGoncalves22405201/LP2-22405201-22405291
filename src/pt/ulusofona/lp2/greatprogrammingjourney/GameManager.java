@@ -374,6 +374,7 @@ public class GameManager {
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
 
         if (jogadorAtual.isPreso()) {
+            avancarProximoJogador();
             return false;
         }
 
@@ -770,7 +771,7 @@ public class GameManager {
             if (indiceJogadorAtual >= jogadores.size()) {
                 indiceJogadorAtual = 0;
             }
-        } while (!jogadores.get(indiceJogadorAtual).isAlive() || jogadores.get(indiceJogadorAtual).isPreso());
+        } while (!jogadores.get(indiceJogadorAtual).isAlive());  
     }
 
     Programmer encontrarJogadorPorId(int id) {
