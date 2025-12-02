@@ -18,6 +18,6 @@ public class AjudaDoProfessorTool extends Tool {
 
     @Override
     public boolean protectsAgainst(int abyssId) {
-        return abyssId == 8;
+        return false;
     }
 }
