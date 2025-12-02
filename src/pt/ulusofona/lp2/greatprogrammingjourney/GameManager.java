@@ -374,7 +374,9 @@ public class GameManager {
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
 
         if (jogadorAtual.isPreso()) {
-            return false;
+            jogadorAtual.setPreso(false);
+            jogadorAtual.setEstado("Em Jogo");
+            return true;
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
@@ -574,9 +576,10 @@ public class GameManager {
                 return 1;
             }
             if (!p1.isAlive() && !p2.isAlive()) {
-                int comp = Integer.compare(p1.getTurnoEliminacao(), p2.getTurnoEliminacao());
+                int comp = Integer.compare(p2.getTurnoEliminacao(), p1.getTurnoEliminacao());
                 if (comp != 0) return comp;
             }
+
             if (p2.getPosicao() != p1.getPosicao()) {
                 return Integer.compare(p2.getPosicao(), p1.getPosicao());
             }
