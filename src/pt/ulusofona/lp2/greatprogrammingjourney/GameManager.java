@@ -568,10 +568,10 @@ public class GameManager {
 
         restantes.sort((p1, p2) -> {
             if (p1.isAlive() && !p2.isAlive()) {
-                return -1;
+                return 1;
             }
             if (!p1.isAlive() && p2.isAlive()) {
-                return 1;
+                return -1;
             }
             if (!p1.isAlive() && !p2.isAlive()) {
                 int comp = Integer.compare(p2.getTurnoEliminacao(), p1.getTurnoEliminacao());
