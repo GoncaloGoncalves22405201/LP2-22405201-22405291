@@ -374,9 +374,7 @@ public class GameManager {
         Programmer jogadorAtual = jogadores.get(indiceJogadorAtual);
 
         if (jogadorAtual.isPreso()) {
-            jogadorAtual.setPreso(false);
-            jogadorAtual.setEstado("Em Jogo");
-            return true;
+            return false;
         }
 
         String[] linguagens = jogadorAtual.getLinguagensFavoritas().split(";");
