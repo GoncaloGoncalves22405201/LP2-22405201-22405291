@@ -202,6 +202,7 @@ public class GameManager {
                         p.setPosicao(posicao);
                     }
                 } catch (NumberFormatException e) {
+                    // Ignora posição inválida, jogador fica na posição padrão (1)
                 }
             }
 
