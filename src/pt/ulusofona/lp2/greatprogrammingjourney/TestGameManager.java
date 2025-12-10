@@ -277,7 +277,7 @@ public class TestGameManager {
                 {"1", "Ana", "Java", "BLUE"},
                 {"2", "Bruno", "Python", "GREEN"}
         };
-        String[][] abysses = {{"0", "10", "5"}};
+        String[][] abysses = {{"0", "11", "5"}};
         assertFalse(gm.createInitialBoard(players, 20, abysses));
     }
 
@@ -287,7 +287,7 @@ public class TestGameManager {
                 {"1", "Ana", "Java", "BLUE"},
                 {"2", "Bruno", "Python", "GREEN"}
         };
-        String[][] tools = {{"1", "6", "5"}};
+        String[][] tools = {{"1", "7", "5"}};
         assertFalse(gm.createInitialBoard(players, 20, tools));
     }
 
@@ -1136,6 +1136,7 @@ public class TestGameManager {
     public void testCustomizeBoard() {
         HashMap<String, String> config = gm.customizeBoard();
         assertEquals("true", config.get("hasNewAbyss"));
+        assertEquals("true", config.get("hasNewTool"));
     }
 
     @Test
@@ -1322,6 +1323,7 @@ public class TestGameManager {
         assertEquals(3, gm.getToolIdByName("Tratamento de Excepções"));
         assertEquals(4, gm.getToolIdByName("IDE"));
         assertEquals(5, gm.getToolIdByName("Ajuda Do Professor"));
+        assertEquals(6, gm.getToolIdByName("Debugger"));
         assertEquals(-1, gm.getToolIdByName("Unknown"));
     }
 
@@ -1330,5 +1332,257 @@ public class TestGameManager {
         JPanel panel = gm.getAuthorsPanel();
         assertNotNull(panel);
         assertEquals(2, panel.getComponentCount());
+    }
+
+    @Test
+    public void testRaceConditionAbyssGetName() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] abysses = {{"0", "10", "5"}};
+        gm.createInitialBoard(players, 20, abysses);
+
+        BoardElement elemento = gm.getElementoNaPosicao(5);
+        assertEquals("Race Condition", elemento.getName());
+    }
+
+    @Test
+    public void testRaceConditionAbyssGetImageName() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] abysses = {{"0", "10", "5"}};
+        gm.createInitialBoard(players, 20, abysses);
+
+        BoardElement elemento = gm.getElementoNaPosicao(5);
+        assertEquals("race-condition.png", elemento.getImageName());
+    }
+
+    @Test
+    public void testRaceConditionAbyssGetId() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] abysses = {{"0", "10", "5"}};
+        gm.createInitialBoard(players, 20, abysses);
+
+        BoardElement elemento = gm.getElementoNaPosicao(5);
+        assertEquals(10, elemento.getId());
+        assertTrue(elemento.isAbyss());
+    }
+
+    @Test
+    public void testRaceConditionAbyssAplicaEfeito() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] abysses = {{"0", "10", "5"}};
+        gm.createInitialBoard(players, 20, abysses);
+
+        Programmer ana = gm.encontrarJogadorPorId(1);
+        int posicaoInicial = ana.getPosicao();
+
+        gm.moveCurrentPlayer(4);
+        gm.reactToAbyssOrTool();
+
+        assertTrue(ana.getPosicao() >= 1);
+        assertTrue(ana.getPosicao() <= 20);
+    }
+
+    @Test
+    public void testRaceConditionNaoRecuaAbaixoDe1() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE", "3"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] abysses = {{"0", "10", "3"}};
+        gm.createInitialBoard(players, 20, abysses);
+
+        Programmer ana = gm.encontrarJogadorPorId(1);
+
+        gm.reactToAbyssOrTool();
+
+        assertTrue(ana.getPosicao() >= 1);
+    }
+
+    @Test
+    public void testDebuggerToolGetName() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] tools = {{"1", "6", "5"}};
+        gm.createInitialBoard(players, 20, tools);
+
+        BoardElement elemento = gm.getElementoNaPosicao(5);
+        assertEquals("Debugger", elemento.getName());
+    }
+
+    @Test
+    public void testDebuggerToolGetImageName() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] tools = {{"1", "6", "5"}};
+        gm.createInitialBoard(players, 20, tools);
+
+        BoardElement elemento = gm.getElementoNaPosicao(5);
+        assertEquals("debugger.png", elemento.getImageName());
+    }
+
+    @Test
+    public void testDebuggerToolGetId() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] tools = {{"1", "6", "5"}};
+        gm.createInitialBoard(players, 20, tools);
+
+        BoardElement elemento = gm.getElementoNaPosicao(5);
+        assertEquals(6, elemento.getId());
+        assertTrue(elemento.isTool());
+    }
+
+    @Test
+    public void testDebuggerProtegeDaRaceCondition() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] elements = {
+                {"1", "6", "3"},
+                {"0", "10", "5"}
+        };
+        gm.createInitialBoard(players, 20, elements);
+
+        Programmer ana = gm.encontrarJogadorPorId(1);
+
+        gm.moveCurrentPlayer(2);
+        gm.reactToAbyssOrTool();
+
+        assertTrue(ana.possuiFerramenta(6));
+        assertEquals(3, ana.getPosicao());
+
+        gm.moveCurrentPlayer(1);
+        gm.reactToAbyssOrTool();
+
+        gm.moveCurrentPlayer(2);
+        gm.reactToAbyssOrTool();
+
+        assertEquals(5, ana.getPosicao());
+        assertFalse(ana.isPreso());
+        assertEquals("Em Jogo", ana.getEstado());
+    }
+
+    @Test
+    public void testJogadorApaganhaDebugger() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] tools = {{"1", "6", "5"}};
+        gm.createInitialBoard(players, 20, tools);
+
+        gm.moveCurrentPlayer(4);
+        String mensagem = gm.reactToAbyssOrTool();
+
+        Programmer ana = gm.encontrarJogadorPorId(1);
+        assertTrue(ana.possuiFerramenta(6));
+        assertNotNull(mensagem);
+        assertTrue(mensagem.contains("agarrou"));
+    }
+
+    @Test
+    public void testRaceConditionComMultiplosJogadores() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"},
+                {"3", "Carlos", "C", "PURPLE"}
+        };
+        String[][] abysses = {{"0", "10", "5"}};
+        gm.createInitialBoard(players, 20, abysses);
+
+        Programmer ana = gm.encontrarJogadorPorId(1);
+        Programmer bruno = gm.encontrarJogadorPorId(2);
+        Programmer carlos = gm.encontrarJogadorPorId(3);
+
+        gm.moveCurrentPlayer(4);
+        gm.reactToAbyssOrTool();
+
+        assertTrue(ana.getPosicao() >= 1 && ana.getPosicao() <= 20);
+        assertTrue(bruno.getPosicao() >= 1 && bruno.getPosicao() <= 20);
+        assertTrue(carlos.getPosicao() >= 1 && carlos.getPosicao() <= 20);
+    }
+
+    @Test
+    public void testCriarRaceConditionNoGameManager() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] elements = {{"0", "10", "8"}};
+        assertTrue(gm.createInitialBoard(players, 20, elements));
+
+        BoardElement elemento = gm.getElementoNaPosicao(8);
+        assertNotNull(elemento);
+        assertEquals(10, elemento.getId());
+        assertTrue(elemento.isAbyss());
+        assertEquals("Race Condition", elemento.getName());
+    }
+
+    @Test
+    public void testCriarDebuggerNoGameManager() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] elements = {{"1", "6", "12"}};
+        assertTrue(gm.createInitialBoard(players, 20, elements));
+
+        BoardElement elemento = gm.getElementoNaPosicao(12);
+        assertNotNull(elemento);
+        assertEquals(6, elemento.getId());
+        assertTrue(elemento.isTool());
+        assertEquals("Debugger", elemento.getName());
+    }
+
+    @Test
+    public void testValidarRaceConditionId10() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] abysses = {{"0", "10", "5"}};
+        assertTrue(gm.createInitialBoard(players, 20, abysses));
+    }
+
+    @Test
+    public void testValidarDebuggerId6() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] tools = {{"1", "6", "5"}};
+        assertTrue(gm.createInitialBoard(players, 20, tools));
+    }
+
+    @Test
+    public void testRaceConditionEDebuggerJuntos() {
+        String[][] players = {
+                {"1", "Ana", "Java", "BLUE"},
+                {"2", "Bruno", "Python", "GREEN"}
+        };
+        String[][] elements = {
+                {"0", "10", "5"},
+                {"1", "6", "8"}
+        };
+        assertTrue(gm.createInitialBoard(players, 20, elements));
+        assertEquals(2, gm.elementos.size());
     }
 }

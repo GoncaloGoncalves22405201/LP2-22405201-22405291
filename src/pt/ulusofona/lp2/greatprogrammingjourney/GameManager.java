@@ -1,5 +1,5 @@
 package pt.ulusofona.lp2.greatprogrammingjourney;
-
+import java.util.Random;
 import javax.swing.*;
 import java.io.*;
 import java.util.*;
@@ -155,10 +155,10 @@ public class GameManager {
                 if (tipo != 0 && tipo != 1) {
                     return false;
                 }
-                if (tipo == 0 && (id < 0 || id > 9)) {
+                if (tipo == 0 && (id < 0 || id > 10)) {
                     return false;
                 }
-                if (tipo == 1 && (id < 0 || id > 5)) {
+                if (tipo == 1 && (id < 0 || id > 6)) {
                     return false;
                 }
                 if (posicao < 1 || posicao > worldSize) {
@@ -236,6 +236,7 @@ public class GameManager {
                 case 7: return new BlueScreenOfDeathAbyss(posicao);
                 case 8: return new InfiniteLoopAbyss(posicao);
                 case 9: return new SegmentationFaultAbyss(posicao);
+                case 10: return new RaceConditionAbyss(posicao);
             }
         } else if (tipo == 1) {
             switch (id) {
@@ -245,6 +246,7 @@ public class GameManager {
                 case 3: return new ExceptionHandlingTool(posicao);
                 case 4: return new OptimizacaoTool(posicao);
                 case 5: return new AjudaDoProfessorTool(posicao);
+                case 6: return new DebuggerTool(posicao);
             }
         }
         return null;
@@ -865,6 +867,7 @@ public class GameManager {
     public HashMap<String, String> customizeBoard() {
         HashMap<String, String> config = new HashMap<>();
         config.put("hasNewAbyss", "true");
+        config.put("hasNewTool", "true");
         return config;
     }
 
@@ -949,6 +952,7 @@ public class GameManager {
             case "Tratamento de Excepções": return 3;
             case "IDE": return 4;
             case "Ajuda Do Professor": return 5;
+            case "Debugger": return 6;
             default: return -1;
         }
     }
