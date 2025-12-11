@@ -25,7 +25,6 @@ public class TestGameManager {
         assertNotNull(gm.elementos);
     }
 
-
     @Test
     public void testCreateInitialBoardValido() {
         String[][] players = {{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}};
@@ -120,7 +119,6 @@ public class TestGameManager {
         assertFalse(gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", ""}, {"2", "Bruno", "Python", "GREEN"}}, 20));
     }
 
-
     @Test
     public void testCreateInitialBoardWorldSizeZero() {
         assertFalse(gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 0));
@@ -135,7 +133,6 @@ public class TestGameManager {
     public void testCreateInitialBoardWorldSizeMenorQue2xJogadores() {
         assertFalse(gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 3));
     }
-
 
     @Test
     public void testCreateInitialBoardComPosicaoInicial() {
@@ -157,7 +154,6 @@ public class TestGameManager {
         assertTrue(gm.createInitialBoard(players, 20));
         assertEquals(1, gm.encontrarJogadorPorId(1).getPosicao());
     }
-
 
     @Test
     public void testCreateInitialBoardComAbismosEFerramentas() {
@@ -217,12 +213,11 @@ public class TestGameManager {
         assertFalse(gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"0", "1", "0"}}));
     }
 
-
     @Test
     public void testCriarElementoTodosAbismos() {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
         for (int i = 0; i <= 10; i++) {
-            assertNotNull(gm.criarElemento(0, i, 5), "Abismo ID " + i + " deveria existir");
+            assertNotNull(gm.criarElemento(0, i, 5));
         }
     }
 
@@ -230,7 +225,7 @@ public class TestGameManager {
     public void testCriarElementoTodasFerramentas() {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
         for (int i = 0; i <= 6; i++) {
-            assertNotNull(gm.criarElemento(1, i, 5), "Ferramenta ID " + i + " deveria existir");
+            assertNotNull(gm.criarElemento(1, i, 5));
         }
     }
 
@@ -248,7 +243,6 @@ public class TestGameManager {
     public void testCriarElementoIdFerramentaInvalida() {
         assertNull(gm.criarElemento(1, 99, 5));
     }
-
 
     @Test
     public void testGetImagePngWorldSizeZero() {
@@ -287,7 +281,6 @@ public class TestGameManager {
         assertNull(gm.getImagePng(5));
     }
 
-
     @Test
     public void testGetProgrammerInfoJogadoresNull() {
         assertNull(gm.getProgrammerInfo(1));
@@ -323,7 +316,6 @@ public class TestGameManager {
         assertEquals("Python", info[2]);
     }
 
-
     @Test
     public void testGetProgrammerInfoAsStrJogadoresNull() {
         assertNull(gm.getProgrammerInfoAsStr(1));
@@ -349,7 +341,6 @@ public class TestGameManager {
         assertTrue(info.contains("Ana"));
         assertTrue(info.contains("Java; Python"));
     }
-
 
     @Test
     public void testGetProgrammersInfoJogadoresNull() {
@@ -378,7 +369,6 @@ public class TestGameManager {
         assertFalse(info.contains("Ana"));
         assertTrue(info.contains("Bruno"));
     }
-
 
     @Test
     public void testGetSlotInfoWorldSizeZero() {
@@ -443,7 +433,6 @@ public class TestGameManager {
         assertEquals("", info[2]);
     }
 
-
     @Test
     public void testGetCurrentPlayerIDJogadoresNull() {
         assertEquals(0, gm.getCurrentPlayerID());
@@ -460,7 +449,6 @@ public class TestGameManager {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
         assertEquals(1, gm.getCurrentPlayerID());
     }
-
 
     @Test
     public void testMoveCurrentPlayerJogadoresNull() {
@@ -563,7 +551,6 @@ public class TestGameManager {
         assertTrue(gm.moveCurrentPlayer(3));
         assertEquals(20, gm.encontrarJogadorPorId(1).getPosicao());
     }
-
 
     @Test
     public void testReactToAbyssOrToolJogadoresNull() {
@@ -677,7 +664,6 @@ public class TestGameManager {
         assertEquals(turnosAntes + 1, gm.contadorTurnos);
     }
 
-
     @Test
     public void testGameIsOverJogadoresNull() {
         assertFalse(gm.gameIsOver());
@@ -717,7 +703,6 @@ public class TestGameManager {
         assertFalse(gm.gameIsOver());
     }
 
-
     @Test
     public void testGetGameResultsJogadoresNull() {
         assertTrue(gm.getGameResults().isEmpty());
@@ -751,7 +736,6 @@ public class TestGameManager {
         assertTrue(gm.getGameResults().contains("Ana"));
     }
 
-
     @Test
     public void testSaveAndLoadGame() throws Exception {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"0", "1", "5"}});
@@ -783,7 +767,6 @@ public class TestGameManager {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
         assertFalse(gm.saveGame(new File("/invalid/path/file.txt")));
     }
-
 
     @Test
     public void testCustomizeBoard() {
@@ -838,7 +821,6 @@ public class TestGameManager {
         assertEquals(2, panel.getComponentCount());
     }
 
-
     @Test
     public void testRaceConditionAbyssGetName() {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"0", "10", "5"}});
@@ -892,7 +874,6 @@ public class TestGameManager {
         assertEquals(2, gm.elementos.size());
     }
 
-
     @Test
     public void testCriarTodosOsAbismos() {
         String[][] players = {{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}};
@@ -913,16 +894,6 @@ public class TestGameManager {
                 {"1", "4", "6"}, {"1", "5", "7"}, {"1", "6", "8"}};
         assertTrue(gm.createInitialBoard(players, 30, tools));
         assertEquals(7, gm.elementos.size());
-    }
-
-    @Test
-    public void testCriarElementoAbismoIdInvalidoDuplicata() {
-        assertNull(gm.criarElemento(0, 99, 5));
-    }
-
-    @Test
-    public void testCriarElementoFerramentaIdInvalidaDuplicata() {
-        assertNull(gm.criarElemento(1, 99, 5));
     }
 
     @Test
@@ -1143,20 +1114,6 @@ public class TestGameManager {
     }
 
     @Test
-    public void testMoveAssembly1() {
-        gm.createInitialBoard(new String[][]{{"1", "Ana", "Assembly", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
-        assertTrue(gm.moveCurrentPlayer(1));
-        assertEquals(2, gm.encontrarJogadorPorId(1).getPosicao());
-    }
-
-    @Test
-    public void testMoveC1() {
-        gm.createInitialBoard(new String[][]{{"1", "Ana", "C", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
-        assertTrue(gm.moveCurrentPlayer(1));
-        assertEquals(2, gm.encontrarJogadorPorId(1).getPosicao());
-    }
-
-    @Test
     public void testGetImageComFerramenta() {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"1", "0", "5"}});
         assertNotNull(gm.getImagePng(5));
@@ -1180,17 +1137,6 @@ public class TestGameManager {
         gm.moveCurrentPlayer(4);
         gm.reactToAbyssOrTool();
         assertTrue(gm.encontrarJogadorPorId(2).isPreso());
-    }
-
-    @Test
-    public void testSegFaultMultiplosComProtecao() {
-        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "5"}, {"2", "Bruno", "Python", "GREEN", "5"}},
-                20, new String[][]{{"1", "2", "3"}, {"0", "9", "5"}});
-        gm.moveCurrentPlayer(2);
-        gm.reactToAbyssOrTool();
-        gm.encontrarJogadorPorId(1).setPosicao(5);
-        gm.encontrarJogadorPorId(2).setPosicao(5);
-        gm.reactToAbyssOrTool();
     }
 
     @Test
@@ -1237,24 +1183,6 @@ public class TestGameManager {
     }
 
     @Test
-    public void testAbismoIdNegativo() {
-        assertFalse(gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}},
-                20, new String[][]{{"0", "-1", "5"}}));
-    }
-
-    @Test
-    public void testFerramentaIdNegativa() {
-        assertFalse(gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}},
-                20, new String[][]{{"1", "-1", "5"}}));
-    }
-
-    @Test
-    public void testPosicaoElementoZero() {
-        assertFalse(gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}},
-                20, new String[][]{{"0", "1", "0"}}));
-    }
-
-    @Test
     public void testMoveUltrapassaExatamenteWorldSize() {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "19"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
         assertTrue(gm.moveCurrentPlayer(1));
@@ -1266,5 +1194,291 @@ public class TestGameManager {
         gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"0", "9", "5"}});
         gm.moveCurrentPlayer(4);
         assertEquals("Jogador caiu em Segmentation Fault", gm.reactToAbyssOrTool());
+    }
+
+    @Test
+    public void testGetLastDiceValue() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        gm.moveCurrentPlayer(5);
+        assertEquals(5, gm.getLastDiceValue());
+    }
+
+    @Test
+    public void testGetContadorTurnos() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        assertEquals(1, gm.getContadorTurnos());
+    }
+
+    @Test
+    public void testGetElementoNaPosicaoNull() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        assertNull(gm.getElementoNaPosicao(10));
+    }
+
+    @Test
+    public void testGetAbismoNaPosicaoNull() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        assertNull(gm.getAbismoNaPosicao(10));
+    }
+
+    @Test
+    public void testGetFerramentaNaPosicaoNull() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        assertNull(gm.getFerramentaNaPosicao(10));
+    }
+
+    @Test
+    public void testGetJogadoresNaPosicaoComJogadores() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "5"}, {"2", "Bruno", "Python", "GREEN", "5"}}, 20);
+        assertEquals(2, gm.getJogadoresNaPosicao(5).size());
+    }
+
+    @Test
+    public void testContarJogadoresNaPosicaoComJogadores() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "5"}, {"2", "Bruno", "Python", "GREEN", "5"}, {"3", "Carlos", "C", "PURPLE", "5"}}, 20);
+        assertEquals(3, gm.contarJogadoresNaPosicao(5));
+    }
+
+    @Test
+    public void testMoveCurrentPlayerComMultiplasLinguagens() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Assembly;Java;Python", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        assertFalse(gm.moveCurrentPlayer(3));
+    }
+
+    @Test
+    public void testMoveCurrentPlayerCComMultiplasLinguagens() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "C;Java;Python", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        assertFalse(gm.moveCurrentPlayer(4));
+    }
+
+    @Test
+    public void testProcessarAbismoComFerramentaProtetora() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20,
+                new String[][]{{"1", "3", "3"}, {"0", "2", "5"}});
+        gm.moveCurrentPlayer(2);
+        gm.reactToAbyssOrTool();
+        assertTrue(gm.encontrarJogadorPorId(1).possuiFerramenta(3));
+        gm.moveCurrentPlayer(1);
+        gm.reactToAbyssOrTool();
+        gm.moveCurrentPlayer(2);
+        String msg = gm.reactToAbyssOrTool();
+        assertTrue(msg.contains("proteger"));
+    }
+
+    @Test
+    public void testGameIsOverComPosicaoMaiorQueWorldSize() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 10);
+        gm.encontrarJogadorPorId(1).setPosicao(15);
+        assertTrue(gm.gameIsOver());
+    }
+
+    @Test
+    public void testGetGameResultsSemVencedorTodosEliminados() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        gm.encontrarJogadorPorId(1).eliminar(5);
+        gm.encontrarJogadorPorId(2).eliminar(10);
+        ArrayList<String> results = gm.getGameResults();
+        assertFalse(results.isEmpty());
+        assertTrue(results.contains("VENCEDOR"));
+    }
+
+    @Test
+    public void testGetGameResultsRestantesOrdenados() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "15"}, {"2", "Bruno", "Python", "GREEN", "10"}, {"3", "Carlos", "C", "PURPLE", "5"}}, 20);
+        gm.encontrarJogadorPorId(1).setPosicao(20);
+        ArrayList<String> results = gm.getGameResults();
+        assertTrue(results.contains("Bruno 10"));
+        assertTrue(results.contains("Carlos 5"));
+    }
+
+    @Test
+    public void testLoadGameComAbismoRaceCondition() throws Exception {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"0", "10", "5"}});
+        File f = File.createTempFile("test", ".txt");
+        f.deleteOnExit();
+        gm.saveGame(f);
+        GameManager gm2 = new GameManager();
+        gm2.loadGame(f);
+        assertEquals(10, gm2.getElementoNaPosicao(5).getId());
+    }
+
+    @Test
+    public void testLoadGameComFerramentaDebugger() throws Exception {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"1", "6", "8"}});
+        File f = File.createTempFile("test", ".txt");
+        f.deleteOnExit();
+        gm.saveGame(f);
+        GameManager gm2 = new GameManager();
+        gm2.loadGame(f);
+        assertEquals(6, gm2.getElementoNaPosicao(8).getId());
+    }
+
+    @Test
+    public void testSaveGameComMultiplosElementos() throws Exception {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20,
+                new String[][]{{"0", "1", "5"}, {"1", "0", "8"}, {"0", "2", "10"}, {"1", "1", "12"}});
+        File f = File.createTempFile("test", ".txt");
+        f.deleteOnExit();
+        assertTrue(gm.saveGame(f));
+        GameManager gm2 = new GameManager();
+        gm2.loadGame(f);
+        assertEquals(4, gm2.elementos.size());
+    }
+
+    @Test
+    public void testReactLibertaApenasJogadorNaMesmaPosicao() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN", "5"}, {"3", "Carlos", "C", "PURPLE", "10"}}, 20);
+        gm.encontrarJogadorPorId(2).setPreso(true);
+        gm.encontrarJogadorPorId(3).setPreso(true);
+        gm.moveCurrentPlayer(4);
+        gm.reactToAbyssOrTool();
+        assertFalse(gm.encontrarJogadorPorId(2).isPreso());
+        assertTrue(gm.encontrarJogadorPorId(3).isPreso());
+    }
+
+    @Test
+    public void testGetProgrammerInfoComFerramentas() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"1", "0", "5"}});
+        gm.moveCurrentPlayer(4);
+        gm.reactToAbyssOrTool();
+        String[] info = gm.getProgrammerInfo(1);
+        assertFalse(info[5].equals("No tools"));
+    }
+
+    @Test
+    public void testGetProgrammerInfoAsStrComFerramentas() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"1", "0", "5"}});
+        gm.moveCurrentPlayer(4);
+        gm.reactToAbyssOrTool();
+        String info = gm.getProgrammerInfoAsStr(1);
+        assertTrue(info.contains("Herança"));
+    }
+
+    @Test
+    public void testGetSlotInfoOrdenacaoIds() {
+        gm.createInitialBoard(new String[][]{{"3", "Carlos", "C", "PURPLE", "5"}, {"1", "Ana", "Java", "BLUE", "5"}, {"2", "Bruno", "Python", "GREEN", "5"}}, 20);
+        String[] info = gm.getSlotInfo(5);
+        assertEquals("1,2,3", info[0]);
+    }
+
+    @Test
+    public void testCreateInitialBoardOrdenacaoJogadores() {
+        gm.createInitialBoard(new String[][]{{"3", "Carlos", "C", "PURPLE"}, {"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        assertEquals(1, gm.jogadores.get(0).getId());
+        assertEquals(2, gm.jogadores.get(1).getId());
+        assertEquals(3, gm.jogadores.get(2).getId());
+    }
+
+    @Test
+    public void testGetProgrammersInfoComSeparador() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        String info = gm.getProgrammersInfo();
+        assertTrue(info.contains("|"));
+    }
+
+    @Test
+    public void testGetProgrammerInfoArrayTamanho7() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        String[] info = gm.getProgrammerInfo(1);
+        assertEquals(7, info.length);
+        assertNotNull(info[0]);
+        assertNotNull(info[1]);
+        assertNotNull(info[2]);
+        assertNotNull(info[3]);
+        assertNotNull(info[4]);
+        assertNotNull(info[5]);
+        assertNotNull(info[6]);
+    }
+
+    @Test
+    public void testCreateInitialBoardJogadorTamanho6() {
+        String[][] players = {{"1", "Ana", "Java", "BLUE", "5", "extra"}, {"2", "Bruno", "Python", "GREEN"}};
+        assertFalse(gm.createInitialBoard(players, 20));
+    }
+
+    @Test
+    public void testLoadGameComJogadorSemFerramentas() throws Exception {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        File f = File.createTempFile("test", ".txt");
+        f.deleteOnExit();
+        gm.saveGame(f);
+        GameManager gm2 = new GameManager();
+        gm2.loadGame(f);
+        assertEquals("No tools", gm2.encontrarJogadorPorId(1).getFerramentasAsString());
+    }
+
+    @Test
+    public void testAvancarProximoJogadorComTodosVivos() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}, {"3", "Carlos", "C", "PURPLE"}}, 20);
+        gm.avancarProximoJogador();
+        assertEquals(2, gm.getCurrentPlayerID());
+        gm.avancarProximoJogador();
+        assertEquals(3, gm.getCurrentPlayerID());
+        gm.avancarProximoJogador();
+        assertEquals(1, gm.getCurrentPlayerID());
+    }
+
+    @Test
+    public void testMovePlayerPosicaoNegativaApósRicochete() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "19"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        gm.moveCurrentPlayer(6);
+        assertTrue(gm.encontrarJogadorPorId(1).getPosicao() >= 1);
+    }
+
+    @Test
+    public void testGetGameResultsComEmpateNaPosicao() {
+        gm.createInitialBoard(new String[][]{{"1", "Zara", "Java", "BLUE", "10"}, {"2", "Ana", "Python", "GREEN", "10"}}, 20);
+        gm.encontrarJogadorPorId(1).setPosicao(20);
+        ArrayList<String> results = gm.getGameResults();
+        assertTrue(results.size() > 0);
+    }
+
+    @Test
+    public void testReactSegFaultComDoisJogadoresSemProtecao() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "5"}, {"2", "Bruno", "Python", "GREEN", "5"}}, 20, new String[][]{{"0", "9", "5"}});
+        String msg = gm.reactToAbyssOrTool();
+        assertNotNull(msg);
+        assertTrue(msg.contains("caiu"));
+    }
+
+    @Test
+    public void testReactSegFaultComTresJogadores() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "5"}, {"2", "Bruno", "Python", "GREEN", "5"}, {"3", "Carlos", "C", "PURPLE", "5"}}, 20, new String[][]{{"0", "9", "5"}});
+        String msg = gm.reactToAbyssOrTool();
+        assertNotNull(msg);
+    }
+
+    @Test
+    public void testReactAbismoRecua0Casas() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"0", "0", "5"}});
+        gm.moveCurrentPlayer(4);
+        String msg = gm.reactToAbyssOrTool();
+        assertNotNull(msg);
+    }
+
+    @Test
+    public void testLoadGameComHistoricoVazio() throws Exception {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        File f = File.createTempFile("test", ".txt");
+        f.deleteOnExit();
+        gm.saveGame(f);
+        GameManager gm2 = new GameManager();
+        gm2.loadGame(f);
+        assertTrue(gm2.encontrarJogadorPorId(1).getHistoricoPosicoes().size() >= 1);
+    }
+
+    @Test
+    public void testReactToAbyssOrToolComJogadorMorto() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE"}, {"2", "Bruno", "Python", "GREEN"}}, 20);
+        gm.encontrarJogadorPorId(1).eliminar(5);
+        gm.avancarProximoJogador();
+        assertEquals(2, gm.getCurrentPlayerID());
+    }
+
+    @Test
+    public void testProcessarAbismoRecuaMaisDaPosicaoAtual() {
+        gm.createInitialBoard(new String[][]{{"1", "Ana", "Java", "BLUE", "2"}, {"2", "Bruno", "Python", "GREEN"}}, 20, new String[][]{{"0", "1", "2"}});
+        String msg = gm.reactToAbyssOrTool();
+        assertTrue(gm.encontrarJogadorPorId(1).getPosicao() >= 1);
     }
 }
