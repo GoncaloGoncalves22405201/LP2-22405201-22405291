@@ -1,4 +1,6 @@
 <img width="1553" height="3101" alt="lp2_segunda_parte_UML" src="https://github.com/user-attachments/assets/81099c64-af7f-4083-a53c-f52a6e4e01c3" />
+
+
 # 🎨 Componente de Criatividade
 
 ## Novo Abismo: Race Condition (ID 10)
