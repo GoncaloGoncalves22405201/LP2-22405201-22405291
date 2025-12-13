@@ -77,7 +77,7 @@ Ambos os ícones foram criados especificamente para este projeto, com cores vibr
 
 ## ✅ Testes Unitários
 
-Foram criados 17 testes unitários adicionais em `TestGameManager.java` que validam:
+Foram criados testes unitários adicionais em `TestGameManager.java` que validam:
 
 ✅ Comportamento básico do Race Condition (nome, imagem, ID)  
 ✅ Efeitos aleatórios do Race Condition  
