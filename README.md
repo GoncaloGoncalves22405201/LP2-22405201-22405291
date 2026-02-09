@@ -59,7 +59,7 @@ Esta combinação adiciona profundidade estratégica ao jogo e ensina aos jogado
 ---
 
 ## 🎮 Demonstração
-[Link para o vídeo do YouTube ]
+https://youtu.be/CrfZj7VZ4-Q
       
 ---
 

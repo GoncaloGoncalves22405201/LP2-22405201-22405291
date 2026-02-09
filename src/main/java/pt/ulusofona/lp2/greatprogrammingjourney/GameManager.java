@@ -3,7 +3,7 @@ import java.util.Random;
 import javax.swing.*;
 import java.io.*;
 import java.util.*;
-
+import pt.ulusofona.lp2.greatprogrammingjourney.config.GameConfig;
 public class GameManager {
 
     ArrayList<Programmer> jogadores;
@@ -155,7 +155,7 @@ public class GameManager {
                 if (tipo != 0 && tipo != 1) {
                     return false;
                 }
-                if (tipo == 0 && (id < 0 || id > 10)) {
+                if (tipo == 0 && (id < 0 || id > 10) && id != 150) {
                     return false;
                 }
                 if (tipo == 1 && (id < 0 || id > 6)) {
@@ -237,6 +237,7 @@ public class GameManager {
                 case 8: return new InfiniteLoopAbyss(posicao);
                 case 9: return new SegmentationFaultAbyss(posicao);
                 case 10: return new RaceConditionAbyss(posicao);
+                case 150: return new TrendyAbyss(posicao);
             }
         } else if (tipo == 1) {
             switch (id) {
@@ -251,7 +252,6 @@ public class GameManager {
         }
         return null;
     }
-
     public String getImagePng(int nrSquare) {
         if (worldSize == 0) {
             return null;
@@ -309,7 +309,21 @@ public class GameManager {
 
         return info;
     }
+    public int countToolsBetweenPositions(int position1, int position2) {
+        int min = Math.min(position1, position2);
+        int max = Math.max(position1, position2);
+        int count = 0;
 
+        for (BoardElement elemento : elementos) {
+            if (elemento.isTool() && elemento.getPosition() > min && elemento.getPosition() < max) {
+                if (elemento.getId() != 4) {
+                    count++;
+                }
+            }
+        }
+
+        return count;
+    }
     public String getProgrammerInfoAsStr(int id) {
         if (jogadores == null || jogadores.isEmpty()) {
             return null;
@@ -318,6 +332,10 @@ public class GameManager {
         Programmer prog = encontrarJogadorPorId(id);
         if (prog == null) {
             return null;
+        }
+
+        if (prog.getCor().equalsIgnoreCase("Blue") && prog.possuiFerramenta(4)) {
+            return prog.getNome() + ": Blue is IDE";
         }
 
         String[] linguagensArray = prog.getLinguagensFavoritas().split(";");
@@ -329,12 +347,10 @@ public class GameManager {
                 linguagensFormatadas += "; ";
             }
         }
-
         return prog.getId() + " | " + prog.getNome() + " | " +
                 prog.getPosicao() + " | " + prog.getFerramentasAsString() + " | " +
                 linguagensFormatadas + " | " + prog.getEstado();
     }
-
     public String getProgrammersInfo() {
         if (jogadores == null || jogadores.isEmpty()) {
             return "";
@@ -590,7 +606,17 @@ public class GameManager {
             }
         }
 
-        return jogadoresVivos <= 1;
+        if (jogadoresVivos <= 1) {
+            return true;
+        }
+
+        for (Programmer p : jogadores) {
+            if (p.getFerramentas().isEmpty()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public ArrayList<String> getGameResults() {
@@ -619,15 +645,18 @@ public class GameManager {
             }
         }
 
-        if (vencedor != null) {
-            resultados.add(vencedor.getNome());
-        } else {
+        if (vencedor == null) {
+            int maxPosicao = -1;
             for (Programmer p : jogadores) {
-                if (p.isAlive()) {
-                    resultados.add(p.getNome());
-                    break;
+                if (p.getPosicao() > maxPosicao) {
+                    maxPosicao = p.getPosicao();
+                    vencedor = p;
                 }
             }
+        }
+
+        if (vencedor != null) {
+            resultados.add(vencedor.getNome());
         }
 
         resultados.add("");
@@ -865,9 +894,25 @@ public class GameManager {
     }
 
     public HashMap<String, String> customizeBoard() {
+        // Importar configurações do application.properties via GameConfig
         HashMap<String, String> config = new HashMap<>();
+
+        // Configurações obrigatórias do jogo
         config.put("hasNewAbyss", "true");
         config.put("hasNewTool", "true");
+
+        // Configurações personalizáveis do tabuleiro
+        config.put("boardWidth", String.valueOf(GameConfig.getBoardWidth()));
+        config.put("boardHeight", String.valueOf(GameConfig.getBoardHeight()));
+        config.put("cellSize", String.valueOf(GameConfig.getCellSize()));
+        config.put("backgroundColor", GameConfig.getBackgroundColor());
+        config.put("gridColor", GameConfig.getGridColor());
+        config.put("gameTitle", GameConfig.getGameTitle());
+        config.put("fps", String.valueOf(GameConfig.getFPS()));
+        config.put("debugMode", String.valueOf(GameConfig.isDebugMode()));
+        config.put("showGrid", String.valueOf(GameConfig.showGrid()));
+        config.put("animationEnabled", String.valueOf(GameConfig.isAnimationEnabled()));
+
         return config;
     }
 
